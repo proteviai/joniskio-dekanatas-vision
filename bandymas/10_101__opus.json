@@ -1,0 +1,50 @@
+{
+ "raktas": "10_101",
+ "modelis": "opus",
+ "modeliai": [
+  "claude-opus-5-6"
+ ],
+ "data": "2026-12-28T09:23:44",
+ "vaizdas": [
+  1976,
+  1875
+ ],
+ "uzklausa": "The image is one scan (1976 x 1875 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, page totals and signatures are not records.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left margin or first column of the record, often written VERTICALLY (rotated 90 degrees, reading bottom to top), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" / \"continued_from_previous\" / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1976 x 1875 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\", \"records_span_both_pages\": true | false, \"surname_place\": \"margin_vertical\" | \"margin_horizontal\" | \"in_text\", \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.0666082,
+ "laikas_s": 8,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6550,
+  "cache_read_input_tokens": 2901,
+  "output_tokens": 681,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6550,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 681,
+    "cache_read_input_tokens": 2901,
+    "cache_creation_input_tokens": 6550,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6550
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\": \"spread\", \"records_span_both_pages\": false, \"surname_place\": \"margin_vertical\", \"records\": [\n{\"nr\": 61, \"record\": [112, 430, 952, 752], \"surname_box\": [122, 478, 166, 722], \"surname\": \"Бертулевъ\", \"letter\": \"Б\", \"letter2\": null, \"note\": null},\n{\"nr\": 62, \"record\": [108, 742, 950, 1080], \"surname_box\": [116, 782, 162, 1062], \"surname\": \"Красовскихъ\", \"letter\": \"К\", \"letter2\": null, \"note\": null},\n{\"nr\": 63, \"record\": [104, 1062, 946, 1376], \"surname_box\": [110, 1088, 158, 1364], \"surname\": \"Барановскихъ\", \"letter\": \"Б\", \"letter2\": null, \"note\": null},\n{\"nr\": 64, \"record\": [98, 1362, 944, 1672], \"surname_box\": [104, 1408, 164, 1652], \"surname\": \"Бандзовъ\", \"letter\": \"Б\", \"letter2\": null, \"note\": null},\n{\"nr\": 65, \"record\": [1008, 440, 1840, 770], \"surname_box\": [1016, 482, 1060, 722], \"surname\": \"Бѣйкіовъ\", \"letter\": \"Б\", \"letter2\": null, \"note\": null},\n{\"nr\": 66, \"record\": [1006, 752, 1840, 1080], \"surname_box\": [1010, 796, 1056, 1046], \"surname\": \"Моціовъ\", \"letter\": \"М\", \"letter2\": null, \"note\": null},\n{\"nr\": 67, \"record\": [1002, 1058, 1836, 1382], \"surname_box\": [1006, 1092, 1054, 1360], \"surname\": \"Кибильдисовъ\", \"letter\": \"К\", \"letter2\": null, \"note\": null},\n{\"nr\": 68, \"record\": [998, 1358, 1832, 1678], \"surname_box\": [1002, 1392, 1050, 1662], \"surname\": \"Прейкшовъ\", \"letter\": \"П\", \"letter2\": null, \"note\": null}\n]}"
+}

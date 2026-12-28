@@ -1,0 +1,50 @@
+{
+ "raktas": "1001_70",
+ "modelis": "opus",
+ "modeliai": [
+  "claude-opus-5-6"
+ ],
+ "data": "2026-12-28T09:23:10",
+ "vaizdas": [
+  1215,
+  2000
+ ],
+ "uzklausa": "The image is one scan (1215 x 2000 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, page totals and signatures are not records.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left margin or first column of the record, often written VERTICALLY (rotated 90 degrees, reading bottom to top), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" / \"continued_from_previous\" / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1215 x 2000 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\", \"records_span_both_pages\": true | false, \"surname_place\": \"margin_vertical\" | \"margin_horizontal\" | \"in_text\", \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.0473762,
+ "laikas_s": 6,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4961,
+  "cache_read_input_tokens": 2901,
+  "output_tokens": 355,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4961,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 355,
+    "cache_read_input_tokens": 2901,
+    "cache_creation_input_tokens": 4961,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4961
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\": \"single\", \"records_span_both_pages\": false, \"surname_place\": \"margin_vertical\", \"records\": [{\"nr\": 261, \"record\": [78, 180, 1056, 578], \"surname_box\": [84, 262, 130, 542], \"surname\": \"Рамоновъ\", \"letter\": \"Р\", \"letter2\": null, \"note\": null}, {\"nr\": 262, \"record\": [78, 572, 1070, 995], \"surname_box\": [82, 664, 130, 945], \"surname\": \"Балтоковъ\", \"letter\": \"Б\", \"letter2\": null, \"note\": null}, {\"nr\": 263, \"record\": [78, 980, 1078, 1452], \"surname_box\": [82, 1052, 130, 1378], \"surname\": \"Стрынейкіовъ\", \"letter\": \"С\", \"letter2\": null, \"note\": null}, {\"nr\": 264, \"record\": [78, 1440, 1080, 1925], \"surname_box\": [82, 1500, 130, 1868], \"surname\": \"Норейковъ\", \"letter\": \"Н\", \"letter2\": \"П\", \"note\": null}]}"
+}

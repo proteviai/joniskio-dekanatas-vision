@@ -1,0 +1,51 @@
+{
+ "byla": "1025",
+ "skenas": 390,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-28T14:08:31",
+ "vaizdas": [
+  1222,
+  2000
+ ],
+ "uzklausa": "The image is one scan (1222 x 2000 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records. A cover, blank page or certification page has no records: return an empty list.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1222 x 2000 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.0397141,
+ "laikas_s": 16,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5091,
+  "cache_read_input_tokens": 3261,
+  "output_tokens": 1902,
+  "output_tokens_details": {
+   "thinking_tokens": 686
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5091,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1902,
+    "cache_read_input_tokens": 3261,
+    "cache_creation_input_tokens": 5091,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5091
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\": \"single\", \"records_span_both_pages\": false, \"records\": [{\"nr\": 237, \"record\": [45, 308, 1000, 430], \"surname_box\": [46, 298, 80, 404], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Tyzmonów\", \"letter\": \"T\", \"letter2\": \"P\", \"note\": null}, {\"nr\": 238, \"record\": [45, 428, 1000, 575], \"surname_box\": [46, 411, 82, 575], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Dąbrowskich\", \"letter\": \"D\", \"letter2\": null, \"note\": null}, {\"nr\": 239, \"record\": [45, 573, 1000, 724], \"surname_box\": [48, 590, 84, 700], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Myszion\", \"letter\": \"M\", \"letter2\": null, \"note\": null}, {\"nr\": 240, \"record\": [50, 722, 1002, 872], \"surname_box\": [52, 729, 88, 862], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Jaubrysion\", \"letter\": \"J\", \"letter2\": null, \"note\": \"unclear\"}, {\"nr\": 241, \"record\": [55, 868, 1040, 1032], \"surname_box\": [57, 882, 92, 1002], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Missiów\", \"letter\": \"M\", \"letter2\": null, \"note\": null}, {\"nr\": 242, \"record\": [58, 1030, 1003, 1158], \"surname_box\": [60, 1016, 94, 1122], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Biejzion\", \"letter\": \"B\", \"letter2\": \"W\", \"note\": \"unclear\"}, {\"nr\": 243, \"record\": [62, 1155, 1004, 1268], \"surname_box\": [64, 1134, 96, 1235], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Łogon\", \"letter\": \"Ł\", \"letter2\": \"Z\", \"note\": null}, {\"nr\": 244, \"record\": [65, 1265, 1005, 1374], \"surname_box\": [66, 1248, 98, 1346], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Micków\", \"letter\": \"M\", \"letter2\": \"W\", \"note\": \"unclear\"}, {\"nr\": 245, \"record\": [68, 1371, 1006, 1480], \"surname_box\": [70, 1350, 104, 1482], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Bitkowny\", \"letter\": \"B\", \"letter2\": \"R\", \"note\": \"unclear\"}, {\"nr\": 246, \"record\": [70, 1477, 1008, 1592], \"surname_box\": [72, 1470, 106, 1566], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Bridziów\", \"letter\": \"B\", \"letter2\": null, \"note\": \"unclear\"}, {\"nr\": 247, \"record\": [75, 1610, 1010, 1702], \"surname_box\": [76, 1576, 110, 1696], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Kazemirow\", \"letter\": \"K\", \"letter2\": null, \"note\": \"unclear\"}, {\"nr\": 248, \"record\": [78, 1698, 1012, 1806], \"surname_box\": [78, 1700, 112, 1840], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Szakmanbio\", \"letter\": \"S\", \"letter2\": null, \"note\": \"unclear\"}]}"
+}

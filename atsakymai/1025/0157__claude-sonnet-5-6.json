@@ -1,0 +1,51 @@
+{
+ "byla": "1025",
+ "skenas": 157,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-28T13:56:44",
+ "vaizdas": [
+  1216,
+  2000
+ ],
+ "uzklausa": "The image is one scan (1216 x 2000 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records. A cover, blank page or certification page has no records: return an empty list.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1216 x 2000 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.028814100000000002,
+ "laikas_s": 9,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5091,
+  "cache_read_input_tokens": 3261,
+  "output_tokens": 812,
+  "output_tokens_details": {
+   "thinking_tokens": 365
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5091,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 812,
+    "cache_read_input_tokens": 3261,
+    "cache_creation_input_tokens": 5091,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5091
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\":\"single\",\"records_span_both_pages\":false,\"records\":[{\"nr\":277,\"record\":[45,322,1000,655],\"surname_box\":[62,403,108,575],\"surname_dir\":\"down\",\"surname_place\":\"margin\",\"surname\":\"Tykniów\",\"letter\":\"T\",\"letter2\":null,\"note\":null},{\"nr\":278,\"record\":[45,725,1005,1003],\"surname_box\":[55,793,108,945],\"surname_dir\":\"down\",\"surname_place\":\"margin\",\"surname\":\"Szukiów\",\"letter\":\"S\",\"letter2\":null,\"note\":null},{\"nr\":279,\"record\":[45,1003,1005,1275],\"surname_box\":[52,1055,105,1235],\"surname_dir\":\"down\",\"surname_place\":\"margin\",\"surname\":\"Waytekunów\",\"letter\":\"W\",\"letter2\":null,\"note\":null},{\"nr\":280,\"record\":[35,1275,1008,1575],\"surname_box\":[52,1295,105,1445],\"surname_dir\":\"down\",\"surname_place\":\"margin\",\"surname\":\"Ramonów\",\"letter\":\"R\",\"letter2\":null,\"note\":null},{\"nr\":281,\"record\":[40,1575,1010,1865],\"surname_box\":[52,1610,105,1760],\"surname_dir\":\"down\",\"surname_place\":\"margin\",\"surname\":\"Tykniów\",\"letter\":\"T\",\"letter2\":null,\"note\":null}]}"
+}

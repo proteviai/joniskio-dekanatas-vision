@@ -1,0 +1,50 @@
+{
+ "raktas": "1_352",
+ "modelis": "opus",
+ "modeliai": [
+  "claude-opus-5-6"
+ ],
+ "data": "2026-12-28T09:23:02",
+ "vaizdas": [
+  1958,
+  1898
+ ],
+ "uzklausa": "The image is one scan (1958 x 1898 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, page totals and signatures are not records.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left margin or first column of the record, often written VERTICALLY (rotated 90 degrees, reading bottom to top), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" / \"continued_from_previous\" / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1958 x 1898 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\", \"records_span_both_pages\": true | false, \"surname_place\": \"margin_vertical\" | \"margin_horizontal\" | \"in_text\", \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.0634122,
+ "laikas_s": 8,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6553,
+  "cache_read_input_tokens": 2901,
+  "output_tokens": 520,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6553,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 520,
+    "cache_read_input_tokens": 2901,
+    "cache_creation_input_tokens": 6553,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6553
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\": \"spread\", \"records_span_both_pages\": false, \"surname_place\": \"margin_vertical\", \"records\": [{\"nr\": 203, \"record\": [88, 385, 958, 778], \"surname_box\": [94, 430, 134, 722], \"surname\": \"Медзвецкихъ\", \"letter\": \"М\", \"letter2\": null, \"note\": null}, {\"nr\": 204, \"record\": [76, 765, 950, 1228], \"surname_box\": [84, 822, 128, 1130], \"surname\": \"Буковскихъ\", \"letter\": \"Б\", \"letter2\": null, \"note\": null}, {\"nr\": 205, \"record\": [58, 1200, 940, 1730], \"surname_box\": [72, 1250, 118, 1612], \"surname\": \"Томашевскихъ\", \"letter\": \"Т\", \"letter2\": null, \"note\": null}, {\"nr\": 206, \"record\": [1010, 405, 1876, 838], \"surname_box\": [1012, 468, 1052, 742], \"surname\": \"Ратковъ\", \"letter\": \"Р\", \"letter2\": null, \"note\": null}, {\"nr\": 207, \"record\": [1004, 825, 1872, 1282], \"surname_box\": [1006, 878, 1048, 1192], \"surname\": \"Лукшовъ\", \"letter\": \"Л\", \"letter2\": null, \"note\": null}, {\"nr\": 208, \"record\": [996, 1268, 1868, 1745], \"surname_box\": [1002, 1315, 1044, 1612], \"surname\": \"Бѣляцкихъ\", \"letter\": \"Б\", \"letter2\": null, \"note\": null}]}"
+}

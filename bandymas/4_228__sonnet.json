@@ -1,0 +1,50 @@
+{
+ "raktas": "4_228",
+ "modelis": "sonnet",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-28T09:24:02",
+ "vaizdas": [
+  1936,
+  1903
+ ],
+ "uzklausa": "The image is one scan (1936 x 1903 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, page totals and signatures are not records.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left margin or first column of the record, often written VERTICALLY (rotated 90 degrees, reading bottom to top), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" / \"continued_from_previous\" / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1936 x 1903 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\", \"records_span_both_pages\": true | false, \"surname_place\": \"margin_vertical\" | \"margin_horizontal\" | \"in_text\", \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.0365264,
+ "laikas_s": 11,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6557,
+  "cache_read_input_tokens": 3244,
+  "output_tokens": 997,
+  "output_tokens_details": {
+   "thinking_tokens": 482
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6557,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 997,
+    "cache_read_input_tokens": 3244,
+    "cache_creation_input_tokens": 6557,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6557
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\":\"spread\",\"records_span_both_pages\":true,\"surname_place\":\"margin_vertical\",\"records\":[{\"nr\":73,\"record\":[115,405,1800,602],\"surname_box\":[126,418,166,550],\"surname\":\"Іонховъ\",\"letter\":\"І\",\"letter2\":null,\"note\":null},{\"nr\":74,\"record\":[113,602,1800,787],\"surname_box\":[123,615,165,755],\"surname\":\"Кавалювъ\",\"letter\":\"К\",\"letter2\":null,\"note\":null},{\"nr\":75,\"record\":[111,787,1800,968],\"surname_box\":[121,800,163,942],\"surname\":\"Кведаровъ\",\"letter\":\"К\",\"letter2\":null,\"note\":null},{\"nr\":76,\"record\":[109,968,1800,1152],\"surname_box\":[118,978,162,1125],\"surname\":\"Шляжуковъ\",\"letter\":\"Ш\",\"letter2\":null,\"note\":null},{\"nr\":77,\"record\":[107,1152,1800,1332],\"surname_box\":[115,1160,160,1310],\"surname\":\"Яссутіовъ\",\"letter\":\"Я\",\"letter2\":null,\"note\":null},{\"nr\":78,\"record\":[105,1332,1800,1517],\"surname_box\":[112,1336,157,1505],\"surname\":\"Потерабовъ\",\"letter\":\"П\",\"letter2\":null,\"note\":null},{\"nr\":79,\"record\":[103,1517,1800,1730],\"surname_box\":[110,1520,155,1680],\"surname\":\"Кведаровъ\",\"letter\":\"К\",\"letter2\":null,\"note\":null}]}"
+}

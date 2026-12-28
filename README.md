@@ -1,0 +1,39 @@
+# Joniškio metrikų knygos: neapdoroti Vision skaitymai
+
+Neapdoroti Claude Vision atsakymai, gauti skaitant Joniškio bažnyčios ir dekanato gimimo metrikų knygų skenus. Laikomi tam, kad vėliau juos būtų galima apdoroti kitu algoritmu, skenų neskaitant iš naujo.
+
+**Tai mašininis skaitymas, žmogaus netikrintas.** Pavardės ir numeriai gali būti klaidingi, langeliai kartais nukerpa pavardę. Patikrinti ir patikslinti duomenys čia nededami.
+
+| Knyga | Archyvo šifras (LVIA) | Metai | Perskaityta skenų | Kas skaityta |
+|---|---|---|---|---|
+| 1 | 669/12/1 | 1865 | 56 | tik Joniškio dalis (sk. 3–58) |
+| 4 | 669/12/4 | 1866 | 74 | tik Joniškio dalis (sk. 3–76) |
+| 7 | 669/12/7 | 1867 | 50 | Joniškio dalis (sk. 3–67) be 15 skenų, kurie jau buvo karpyti ranka |
+| 1024 | 1196/1/35 | 1846–1848 | 235 | sk. 4–238 |
+| 1025 | 1196/1/31 | 1841–1846 | 454 | visa knyga |
+
+Aplanke `bandymas/` yra 22 skenai iš įvairių 1794–1868 m. knygų, kiekvienas skaitytas dviem modeliais (Opus ir Sonnet).
+
+## Failai
+
+- `atsakymai/<knyga>/<skenas>__<modelis>.json` – vienas failas vienam skenui, toks, koks buvo išsaugotas skaitymo metu.
+- `bandymas/<knyga>_<skenas>__<modelis>.json` – tas pats bandymo skenams.
+- `skenai.tsv` – visų failų sąrašas: šifras, modelis, data, vaizdų dydžiai ir nuorodos į originalų skeną (EAIS ir IIIF).
+- `irankiai/atnaujinti.py` – kaip šis rinkinys sudaromas.
+
+Svarbiausi JSON laukai: `modeliai` (tikslus modelis), `data` (Lietuvos laikas), `vaizdas` (modeliui siųsto vaizdo plotis ir aukštis), `uzklausa` (visa užklausa), `atsakymas` (modelio atsakymas, tekstas su JSON), `usage` ir `kaina` (žetonai ir kaina USD).
+
+## Koordinatės
+
+Atsakymo langeliai `[x1, y1, x2, y2]` yra **siųsto, sumažinto** vaizdo pikseliais. Originalo koordinatės:
+
+    x_orig = x * originalo_plotis / siusta_plotis
+    y_orig = y * originalo_aukstis / siusta_aukstis
+
+Dydžiai yra `skenai.tsv`. Patys skenai čia nededami, juos pagal `iiif` nuorodą teikia Lietuvos valstybės istorijos archyvas (EAIS).
+
+## English
+
+Raw, unverified Claude Vision responses for scans of Joniškis (Lithuania) Roman Catholic birth registers, one JSON file per scan, with the model, date, full prompt and sent image size. Box coordinates refer to the downscaled image that was sent; `skenai.tsv` has both sizes and links to the original scans.
+
+Licencija / License: CC BY 4.0. Svetainė / Website: https://proteviai.github.io/joniskio-dekanatas/

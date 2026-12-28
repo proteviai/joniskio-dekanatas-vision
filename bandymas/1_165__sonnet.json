@@ -1,0 +1,50 @@
+{
+ "raktas": "1_165",
+ "modelis": "sonnet",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-28T09:23:47",
+ "vaizdas": [
+  1964,
+  1875
+ ],
+ "uzklausa": "The image is one scan (1964 x 1875 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, page totals and signatures are not records.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left margin or first column of the record, often written VERTICALLY (rotated 90 degrees, reading bottom to top), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" / \"continued_from_previous\" / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1964 x 1875 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\", \"records_span_both_pages\": true | false, \"surname_place\": \"margin_vertical\" | \"margin_horizontal\" | \"in_text\", \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.0381044,
+ "laikas_s": 11,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6554,
+  "cache_read_input_tokens": 3244,
+  "output_tokens": 1156,
+  "output_tokens_details": {
+   "thinking_tokens": 556
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6554,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1156,
+    "cache_read_input_tokens": 3244,
+    "cache_creation_input_tokens": 6554,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6554
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\":\"spread\",\"records_span_both_pages\":false,\"surname_place\":\"margin_vertical\",\"records\":[{\"nr\":54,\"record\":[84,368,932,672],\"surname_box\":[89,432,127,662],\"surname\":\"Іозаповичовъ\",\"letter\":\"І\",\"letter2\":null,\"note\":null},{\"nr\":55,\"record\":[82,672,930,992],\"surname_box\":[88,716,125,938],\"surname\":\"Юзапайцювъ\",\"letter\":\"Ю\",\"letter2\":null,\"note\":null},{\"nr\":56,\"record\":[78,990,926,1302],\"surname_box\":[84,1030,122,1245],\"surname\":\"Черновскихъ\",\"letter\":\"Ч\",\"letter2\":null,\"note\":null},{\"nr\":57,\"record\":[72,1300,922,1645],\"surname_box\":[78,1335,118,1600],\"surname\":\"Баландзіовъ\",\"letter\":\"Б\",\"letter2\":\"В\",\"note\":null},{\"nr\":58,\"record\":[1018,372,1864,720],\"surname_box\":[1028,440,1068,650],\"surname\":\"Ягуцовъ\",\"letter\":\"Я\",\"letter2\":null,\"note\":null},{\"nr\":59,\"record\":[1015,718,1864,1025],\"surname_box\":[1025,765,1064,975],\"surname\":\"Увайнёвъ\",\"letter\":\"У\",\"letter2\":null,\"note\":null},{\"nr\":60,\"record\":[1012,1022,1864,1312],\"surname_box\":[1022,1070,1062,1265],\"surname\":\"Лукштовъ\",\"letter\":\"Л\",\"letter2\":null,\"note\":null},{\"nr\":61,\"record\":[1008,1310,1862,1645],\"surname_box\":[1016,1355,1058,1565],\"surname\":\"Албсіовъ\",\"letter\":\"А\",\"letter2\":null,\"note\":null}]}"
+}

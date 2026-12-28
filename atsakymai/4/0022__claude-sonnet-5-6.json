@@ -1,0 +1,51 @@
+{
+ "byla": "4",
+ "skenas": 22,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-28T12:47:21",
+ "vaizdas": [
+  1958,
+  1882
+ ],
+ "uzklausa": "The image is one scan (1958 x 1882 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records. A cover, blank page or certification page has no records: return an empty list.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1958 x 1882 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.038658,
+ "laikas_s": 10,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6682,
+  "cache_read_input_tokens": 3260,
+  "output_tokens": 1160,
+  "output_tokens_details": {
+   "thinking_tokens": 439
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6682,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1160,
+    "cache_read_input_tokens": 3260,
+    "cache_creation_input_tokens": 6682,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6682
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\": \"spread\", \"records_span_both_pages\": true, \"records\": [{\"nr\": 122, \"record\": [115, 428, 1822, 598], \"surname_box\": [126, 434, 165, 565], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Сроповъ\", \"letter\": \"С\", \"letter2\": \"О\", \"note\": \"unclear\"}, {\"nr\": 123, \"record\": [110, 598, 1822, 766], \"surname_box\": [123, 601, 162, 748], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Іозовскихъ\", \"letter\": \"І\", \"letter2\": \"З\", \"note\": null}, {\"nr\": 124, \"record\": [106, 766, 1822, 946], \"surname_box\": [119, 765, 158, 912], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Твярушовъ\", \"letter\": \"Т\", \"letter2\": null, \"note\": null}, {\"nr\": 125, \"record\": [101, 946, 1822, 1114], \"surname_box\": [113, 938, 153, 1070], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Кливишовъ\", \"letter\": \"К\", \"letter2\": null, \"note\": null}, {\"nr\": 126, \"record\": [97, 1114, 1822, 1288], \"surname_box\": [109, 1115, 150, 1242], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Баріовъ\", \"letter\": \"Б\", \"letter2\": \"В\", \"note\": \"unclear\"}, {\"nr\": 127, \"record\": [93, 1288, 1822, 1486], \"surname_box\": [103, 1284, 145, 1455], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Степонайтисовъ\", \"letter\": \"С\", \"letter2\": null, \"note\": null}, {\"nr\": 128, \"record\": [89, 1486, 1822, 1700], \"surname_box\": [96, 1494, 140, 1650], \"surname_dir\": \"down\", \"surname_place\": \"margin\", \"surname\": \"Дуговна\", \"letter\": \"Д\", \"letter2\": null, \"note\": null}]}"
+}
