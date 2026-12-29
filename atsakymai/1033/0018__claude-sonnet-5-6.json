@@ -1,0 +1,51 @@
+{
+ "byla": "1033",
+ "skenas": 18,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-28T18:52:31",
+ "vaizdas": [
+  1227,
+  2000
+ ],
+ "uzklausa": "The image is one scan (1227 x 2000 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records. A cover, blank page or certification page has no records: return an empty list.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1227 x 2000 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.035114099999999995,
+ "laikas_s": 12,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5091,
+  "cache_read_input_tokens": 3261,
+  "output_tokens": 1442,
+  "output_tokens_details": {
+   "thinking_tokens": 741
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5091,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1442,
+    "cache_read_input_tokens": 3261,
+    "cache_creation_input_tokens": 5091,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5091
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\": \"single\", \"records_span_both_pages\": false, \"records\": [{\"nr\": null, \"record\": [20, 90, 1140, 145], \"surname_box\": [200, 100, 360, 140], \"surname_dir\": \"horizontal\", \"surname_place\": \"text\", \"surname\": \"\", \"letter\": \"\", \"letter2\": null, \"note\": \"continued_from_previous\"}, {\"nr\": null, \"record\": [10, 140, 1150, 325], \"surname_box\": [745, 228, 885, 264], \"surname_dir\": \"horizontal\", \"surname_place\": \"text\", \"surname\": \"Rumonas\", \"letter\": \"R\", \"letter2\": null, \"note\": null}, {\"nr\": null, \"record\": [10, 320, 1155, 558], \"surname_box\": [815, 400, 935, 440], \"surname_dir\": \"horizontal\", \"surname_place\": \"text\", \"surname\": \"Birutis\", \"letter\": \"B\", \"letter2\": null, \"note\": null}, {\"nr\": null, \"record\": [20, 552, 1170, 810], \"surname_box\": [80, 665, 225, 702], \"surname_dir\": \"horizontal\", \"surname_place\": \"text\", \"surname\": \"Petraytis\", \"letter\": \"P\", \"letter2\": null, \"note\": null}, {\"nr\": null, \"record\": [20, 808, 1180, 1140], \"surname_box\": [820, 938, 995, 980], \"surname_dir\": \"horizontal\", \"surname_place\": \"text\", \"surname\": \"Leparski\", \"letter\": \"L\", \"letter2\": null, \"note\": null}, {\"nr\": null, \"record\": [20, 1140, 1185, 1548], \"surname_box\": [90, 1330, 270, 1385], \"surname_dir\": \"horizontal\", \"surname_place\": \"text\", \"surname\": \"Maczulis\", \"letter\": \"M\", \"letter2\": null, \"note\": null}, {\"nr\": null, \"record\": [20, 1550, 1190, 1940], \"surname_box\": [540, 1785, 765, 1840], \"surname_dir\": \"horizontal\", \"surname_place\": \"text\", \"surname\": \"Dabrilas\", \"letter\": \"D\", \"letter2\": null, \"note\": \"continues_next\"}]}"
+}
