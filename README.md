@@ -22,6 +22,15 @@ Neapdoroti Claude Vision atsakymai, gauti skaitant Joniškio bažnyčios ir deka
 
 Aplanke `bandymas/` yra 22 skenai iš įvairių 1794–1868 m. knygų, kiekvienas skaitytas dviem modeliais (Opus ir Sonnet).
 
+## Dvi užklausos
+
+- **`pavardes`** (skaityta iki 2026-12-29 ryto): įrašų ir pavardžių langeliai, pavardė, pirma raidė, įrašo numeris. Įrašo teksto **nėra**.
+- **`pilna-…`** (nuo 2026-12-29): visas skeno tekstas originalia rašyba su eilučių lūžiais, pagal stulpelius; pavardė paraštėje ir pavardė tekste atskirai; antraštės, puslapių numeriai, parašai (`other_text`); visų jų langeliai. Žymos tekste: `[...]` – neįskaitoma, `[lost]` – lapas nuplėštas ar uždengtas, `[blank]` – raštininko palikta tuščia ar praleista, `[?]` po žodžio – skaitymas abejotinas, `[crossed out: …]`, `[added: …]`.
+
+Kuria užklausa skaitytas skenas, rodo `skenai.tsv` stulpelis `uzklausa`; visa užklausa yra kiekviename faile. Skaitymo skriptas – `irankiai/vision_uzklausa.py`.
+
+Kai pavardė yra ištisiniame tekste (senesnės knygos), jos langelis dažnai netikslus: patikimiau rasti jos eilutę `columns` tekste ir kirpti ją iš viso įrašo langelio. Metai ir mėnuo dažnai parašyti tik antraštėje (`other_text`), kartais ankstesniame skene.
+
 ## Failai
 
 - `atsakymai/<knyga>/<skenas>__<modelis>.json` – vienas failas vienam skenui, toks, koks buvo išsaugotas skaitymo metu.
@@ -29,7 +38,7 @@ Aplanke `bandymas/` yra 22 skenai iš įvairių 1794–1868 m. knygų, kiekviena
 - `skenai.tsv` – visų failų sąrašas: šifras, modelis, data, vaizdų dydžiai ir nuorodos į originalų skeną (EAIS ir IIIF).
 - `irankiai/atnaujinti.py` – kaip šis rinkinys sudaromas.
 
-Svarbiausi JSON laukai: `modeliai` (tikslus modelis), `data` (Lietuvos laikas), `vaizdas` (modeliui siųsto vaizdo plotis ir aukštis), `uzklausa` (visa užklausa), `atsakymas` (modelio atsakymas, tekstas su JSON), `usage` ir `kaina` (žetonai ir kaina USD).
+Svarbiausi JSON laukai: `modeliai` (tikslus modelis), `data` (Lietuvos laikas), `vaizdas` (modeliui siųsto vaizdo plotis ir aukštis), `uzklausa` (visa užklausa), `atsakymas` (modelio atsakymas, tekstas su JSON), `usage` ir `kaina` (žetonai ir kaina USD). Pilnos užklausos failuose dar yra `uzklausos_versija`, `originalas` (skeno dydis), `vaizdo_sha256` ir `originalo_sha256` (siųsto vaizdo ir originalo kontrolinės sumos), `patikra` (automatiškai rasti neatitikimai: blogi langeliai, pavardė, kurios nėra įrašo tekste).
 
 ## Koordinatės
 
@@ -42,6 +51,6 @@ Dydžiai yra `skenai.tsv`. Patys skenai čia nededami, juos pagal `iiif` nuorod�
 
 ## English
 
-Raw, unverified Claude Vision responses for scans of Joniškis (Lithuania) Roman Catholic birth registers, one JSON file per scan, with the model, date, full prompt and sent image size. Box coordinates refer to the downscaled image that was sent; `skenai.tsv` has both sizes and links to the original scans.
+Raw, unverified Claude Vision responses for scans of Joniškis (Lithuania) Roman Catholic birth registers, one JSON file per scan, with the model, date, full prompt and sent image size. Box coordinates refer to the downscaled image that was sent; `skenai.tsv` has both sizes and links to the original scans. Its column `uzklausa` tells which prompt was used: `pavardes` = surnames and boxes only, `pilna-…` = full literal transcription of the scan with boxes.
 
 Licencija / License: CC BY 4.0. Svetainė / Website: https://proteviai.github.io/joniskio-dekanatas/

@@ -16,7 +16,8 @@ REPO = Path(__file__).resolve().parent.parent
 WORK = REPO.parent
 MODELIAI = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6"}  # trumpi bandymo vardai
 DRAUDZIAMA = re.compile(r"(?i)[a-z]:[\\/]{1,2}(?:src|users)|/home/|/mnt/|[\w.+-]+@[\w-]+\.\w{2,}|sk-ant|gh[pousr]_"
-                        r"|github_pat_|password|secret|bearer|session_id|localhost|\.ts\.net|\d+\.\d+\.\d+\.\d+")
+                        r"|github_pat_|password|secret\s*[\"']?\s*[:=]|bearer\s+[\w.-]{16}|session_id|localhost|\.ts\.net")
+IP = re.compile(r"\d+\.\d+\.\d+\.\d+")   # atsakyme neieškoma: skenuose būna datų „1.2.3.4“
 
 
 def saltiniai(knygos):
@@ -38,6 +39,8 @@ def main():
         if m := DRAUDZIAMA.search(tekstas):
             sys.exit(f"{f}: neviešintinas tekstas: {m.group()!r}")
         d = json.loads(tekstas)
+        if m := IP.search(json.dumps({k: v for k, v in d.items() if k != "atsakymas"})):
+            sys.exit(f"{f}: neviešintinas tekstas: {m.group()!r}")
         tikslas = REPO / kelias
         if tikslas.exists() and tikslas.read_bytes() != baitai:
             sys.exit(f"{kelias}: jau paskelbtas failas skiriasi nuo šaltinio")
@@ -53,7 +56,7 @@ def main():
         failo_id = re.search(r"/file(\d+)/", mf["items"][s - 1]["id"]).group(1)
         eil.append([kelias, b, s, met["Numeris"].replace(" ", ""), met["Chronologinės ribos"].replace(" ", ""),
                     MODELIAI.get(d["modelis"], d["modelis"]), d["data"], w, h, v["width"], v["height"],
-                    f"https://eais.archyvai.lt/repo-ext/view/{failo_id}", v["id"]])
+                    f"https://eais.archyvai.lt/repo-ext/view/{failo_id}", v["id"], d.get("uzklausos_versija", "pavardes")])
     for t, baitai in kopijos:
         if not t.exists():
             t.parent.mkdir(parents=True, exist_ok=True)
@@ -61,7 +64,7 @@ def main():
     with open(REPO / "skenai.tsv", "w", encoding="utf-8", newline="") as o:
         w = csv.writer(o, delimiter="\t", lineterminator="\n")
         w.writerow("failas byla skenas archyvo_sifras knygos_datos modelis perskaityta siusta_plotis siusta_aukstis "
-                   "originalo_plotis originalo_aukstis eais iiif".split())
+                   "originalo_plotis originalo_aukstis eais iiif uzklausa".split())
         w.writerows(eil)
     print(len(eil), "failų")
 
