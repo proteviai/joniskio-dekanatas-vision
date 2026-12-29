@@ -1,0 +1,60 @@
+{
+ "byla": "1039",
+ "skenas": 233,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-29T18:02:02",
+ "vaizdas": [
+  1139,
+  2000
+ ],
+ "vaizdo_sha256": "a97292f3ca377dd84c5d20e574fe9b7295a8267b610490d9ac9f8891c566e55b",
+ "uzklausos_versija": "pilna-1.1",
+ "uzklausa": "The image is one scan (1139 x 2000 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nThis scan will be read only once, so extract EVERYTHING written on it. Two tasks: find every baptism record, and transcribe all the text.\n\nFind EVERY baptism record, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records (they go to \"other_text\"). One entry is one record, also for twins. If an entry is not a baptism (marriage, death, conversion, note), still return it as a record and add \"type\": \"marriage\" | \"death\" | \"other\"; omit \"type\" for baptisms. A cover, blank page or certification page has no records: return an empty list.\n\nTranscription rules: literal, in the original script and spelling, errors and abbreviations kept, nothing translated, expanded or modernised. Keep the line breaks of the page as \\n and hyphens at line ends as written. Write [...] for a word or part of a word you cannot read, and [lost] where the paper is torn, covered or cut off. Put [?] directly after a word you are unsure of, without a space. Never fill in what such records usually say; if the scribe left out a name or left a space, write [blank]. Copy abbreviations letter by letter (L.C., Bvi, Nne); leave out the strokes above them. Mark crossed-out text as [crossed out: ...] and later additions in another hand as [added: ...].\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the father's surname in the text (the mother's for an illegitimate child). Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script, on one line, line-break hyphens joined, no [?] or other marks. It must agree with your transcription. If only given names are written, or the surname is lost, use null for \"surname\", \"letter\" and \"surname_box\" and set \"note\" to \"no_surname\". Words for religion, estate or occupation (Luteranorum, Judaei, laboriosi) are not surnames. In older records the family surname is often underlined.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null. If the beginning of the surname is lost, \"letter\" is null and \"surname\" is the part that is left.\n- \"text_surname\" and \"text_surname_box\": only when \"surname_place\" is \"margin\": the family's surname as in the running text, read independently of the margin, on one line, hyphens joined; null if none is written. Omit both keys when \"surname_place\" is \"text\".\n- \"columns\": every column of the record from left to right, the margin first, including number, day and month columns: [{\"box\": [..], \"text\": \"..\"}]. A record without ruled columns is one column: give only {\"text\": \"..\"} without \"box\". Skip empty columns. Together they must hold all the text of the record: child, parents, place, dates, priest, godparents, notes.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\n\"other_text\": everything written or printed outside the records: page and folio numbers, year, month and village headings, column titles, totals, certifications, signatures, stamps: [{\"kind\": \"page_number\" | \"year\" | \"month\" | \"village\" | \"column_titles\" | \"total\" | \"certification\" | \"signature\" | \"stamp\" | \"other\", \"box\": [..], \"text\": \"..\"}]. Give all printed column titles as ONE \"column_titles\" entry, titles separated by \" | \", without line breaks. Do not describe lines, flourishes or stains. Year, month and village headings between records must each be a separate entry with its box.\n\nAll coordinates are absolute pixels of the 1139 x 2000 image, origin top left. Every box is [left, top, right, bottom] with left < right and top < bottom. For a surname in running text, first find its line, then box that word, not the given name before it.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"languages\": [\"..\"], \"other_text\": [..], \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"text_surname\": .., \"text_surname_box\": [..], \"columns\": [..], \"note\": ..}]}\n",
+ "kaina": 0.062465599999999996,
+ "laikas_s": 24,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5801,
+  "cache_read_input_tokens": 3176,
+  "output_tokens": 3894,
+  "output_tokens_details": {
+   "thinking_tokens": 1657
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5801,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3894,
+    "cache_read_input_tokens": 3176,
+    "cache_creation_input_tokens": 5801,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5801
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "pabaiga": "end_turn",
+ "atsakymas": "{\"page_type\":\"single\",\"records_span_both_pages\":false,\"languages\":[\"Latin\"],\"other_text\":[{\"kind\":\"month\",\"box\":[190,15,765,65],\"text\":\"Continuatur 9br 1771.\"},{\"kind\":\"page_number\",\"box\":[905,15,1070,55],\"text\":\"116.\"},{\"kind\":\"other\",\"box\":[810,1900,975,1960],\"text\":\"26 Die[?]\"}],\"records\":[{\"nr\":null,\"record\":[25,60,1100,215],\"surname_box\":[165,125,315,165],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Michuz\",\"letter\":\"M\",\"letter2\":null,\"columns\":[{\"text\":\"Die 20. Baptisata est Elisabeth filia LL CC: Mathiæ\\nMichuz et Annæ Karalowna Levan Andreas Jaczas cu\\nElisabetha Jonayciowna om de Nuraycie\"}],\"note\":null},{\"nr\":null,\"record\":[40,215,1100,375],\"surname_box\":[195,280,385,320],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Kurlewicz\",\"letter\":\"K\",\"letter2\":null,\"columns\":[{\"text\":\"Eodem ij Baptisatus est Joannes filius LL: CC: Georgij\\nKurlewicz et Magdalenæ Łazonowna Levan Joannes\\nSzukis cu Ramonowa omnes de Poszupie.\"}],\"note\":null},{\"nr\":null,\"record\":[20,370,1115,525],\"surname_box\":[185,425,390,470],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Rutkowski\",\"letter\":\"R\",\"letter2\":null,\"columns\":[{\"text\":\"Eodē ij Baptisatus est Martinianus filius LL: CC: Michaelis\\nRutkowski et Agathæ Morkunowna Levan Josephus Pe\\ntraytis cu Brygitha Watuszewiczowa om de Janiszki\"}],\"note\":null},{\"nr\":null,\"record\":[20,520,1130,685],\"surname_box\":[185,580,370,625],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Srocewicz\",\"letter\":\"S\",\"letter2\":\"P\",\"columns\":[{\"text\":\"Eodē ij Baptisatus est Stephanus Dominicq LL: CC: Stephani\\nSrocewicz[?] et Elisabeth Butawciowna Levan Thomas\\nWoytiekunas cu Magdalena Jonayciowna om de Ibrominy[?]\"}],\"note\":null},{\"nr\":null,\"record\":[20,680,1115,895],\"surname_box\":[275,725,530,770],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Ziamblowski\",\"letter\":\"Z\",\"letter2\":null,\"columns\":[{\"text\":\"Die 21. Baptisatus est Casimirus Jacobus filius LL: CC: Sta\\nnislaj Ziamblowski et Catharinæ Adwernæ de Baru\\nny Levan Antonius Kałmaczewski de Janiszki cu\\nAgnete Srogiewiczowna de Baruny\"}],\"note\":null},{\"nr\":null,\"record\":[30,890,1125,1070],\"surname_box\":[175,910,1120,995],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Butowtis\",\"letter\":\"B\",\"letter2\":null,\"columns\":[{\"text\":\"Eodē ij Baptisatus est Jacobus filius LL: CC: Simonis Bu-\\ntowtis et Elisabethæ Andraszowna Levan Mathias\\nButowtis cu Giertruda Andraszowna om de Pilipiszki\"}],\"note\":null},{\"nr\":null,\"record\":[25,1065,1110,1230],\"surname_box\":[205,1130,380,1170],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Sukmius\",\"letter\":\"S\",\"letter2\":null,\"columns\":[{\"text\":\"Die 22. Baptisata est Magdalena filia LL: CC: Casimi\\nri Sukmius[?] et Cristinæ Baguziowna Levan Joannes\\nKarklus cu Elisabetha Kiziowna om de Nuraycie\"}],\"note\":null},{\"nr\":null,\"record\":[30,1225,1110,1385],\"surname_box\":[180,1230,1105,1330],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Łaucius\",\"letter\":\"Ł\",\"letter2\":\"L\",\"columns\":[{\"text\":\"Eodē ij Baptisata est Magdalena filia LL: CC: Josephi Łau-\\ncius et Rozaliæ Palulowna Levan Joannes Laucius\\ncu Teresia Palulowna om de Kurmaycie\"}],\"note\":null},{\"nr\":null,\"record\":[20,1385,1125,1540],\"surname_box\":[170,1440,390,1490],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Woyszwiłło\",\"letter\":\"W\",\"letter2\":null,\"columns\":[{\"text\":\"Die 24. Baptisata est Catharina filia LL: CC: Joannis\\nWoyszwiłło et Agathæ Rotowna Levan: Michael Nasziu\\nnas de Bruwidzie cu Brygitha Wargonowna de Janiszki\"}],\"note\":null},{\"nr\":null,\"record\":[20,1540,1125,1700],\"surname_box\":[170,1600,355,1650],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Muksztas\",\"letter\":\"M\",\"letter2\":null,\"columns\":[{\"text\":\"Die 25. Baptisatus est Andreas Thomas filius LL: CC: Josephi\\nMuksztas et Magdalena Raubiowna Levan: Andreas Try\\ngutowicz cu Helena Gawbiowa omn de Janiszki\"}],\"note\":null},{\"nr\":null,\"record\":[35,1695,1130,1895],\"surname_box\":[350,1755,545,1810],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Mayzewicz\",\"letter\":\"M\",\"letter2\":null,\"columns\":[{\"text\":\"Eodē ij Baptisata est Catharina Barbara filia LL CC:\\nCasimiri Mayzewicz et Catharinæ Dyamentowna\\nLevan Dnq Franciscus Alenkiewicz cu D Maryan\\nna Juchnowska omn de Janiszki.\"}],\"note\":null}]}",
+ "originalas": [
+  1880,
+  3300
+ ],
+ "originalo_sha256": "a559e20bea3ed940e221887084e22cbe1db0f0b74ef0a3d0072a5def0bfc629a",
+ "patikra": []
+}

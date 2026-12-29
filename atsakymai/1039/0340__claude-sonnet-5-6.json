@@ -1,0 +1,60 @@
+{
+ "byla": "1039",
+ "skenas": 340,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-29T18:17:30",
+ "vaizdas": [
+  1143,
+  1999
+ ],
+ "vaizdo_sha256": "f65bc3be9d914705871cb2d50981f080fcc4f69f1724929ba008565a088ed0ef",
+ "uzklausos_versija": "pilna-1.1",
+ "uzklausa": "The image is one scan (1143 x 1999 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nThis scan will be read only once, so extract EVERYTHING written on it. Two tasks: find every baptism record, and transcribe all the text.\n\nFind EVERY baptism record, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records (they go to \"other_text\"). One entry is one record, also for twins. If an entry is not a baptism (marriage, death, conversion, note), still return it as a record and add \"type\": \"marriage\" | \"death\" | \"other\"; omit \"type\" for baptisms. A cover, blank page or certification page has no records: return an empty list.\n\nTranscription rules: literal, in the original script and spelling, errors and abbreviations kept, nothing translated, expanded or modernised. Keep the line breaks of the page as \\n and hyphens at line ends as written. Write [...] for a word or part of a word you cannot read, and [lost] where the paper is torn, covered or cut off. Put [?] directly after a word you are unsure of, without a space. Never fill in what such records usually say; if the scribe left out a name or left a space, write [blank]. Copy abbreviations letter by letter (L.C., Bvi, Nne); leave out the strokes above them. Mark crossed-out text as [crossed out: ...] and later additions in another hand as [added: ...].\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the father's surname in the text (the mother's for an illegitimate child). Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script, on one line, line-break hyphens joined, no [?] or other marks. It must agree with your transcription. If only given names are written, or the surname is lost, use null for \"surname\", \"letter\" and \"surname_box\" and set \"note\" to \"no_surname\". Words for religion, estate or occupation (Luteranorum, Judaei, laboriosi) are not surnames. In older records the family surname is often underlined.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null. If the beginning of the surname is lost, \"letter\" is null and \"surname\" is the part that is left.\n- \"text_surname\" and \"text_surname_box\": only when \"surname_place\" is \"margin\": the family's surname as in the running text, read independently of the margin, on one line, hyphens joined; null if none is written. Omit both keys when \"surname_place\" is \"text\".\n- \"columns\": every column of the record from left to right, the margin first, including number, day and month columns: [{\"box\": [..], \"text\": \"..\"}]. A record without ruled columns is one column: give only {\"text\": \"..\"} without \"box\". Skip empty columns. Together they must hold all the text of the record: child, parents, place, dates, priest, godparents, notes.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\n\"other_text\": everything written or printed outside the records: page and folio numbers, year, month and village headings, column titles, totals, certifications, signatures, stamps: [{\"kind\": \"page_number\" | \"year\" | \"month\" | \"village\" | \"column_titles\" | \"total\" | \"certification\" | \"signature\" | \"stamp\" | \"other\", \"box\": [..], \"text\": \"..\"}]. Give all printed column titles as ONE \"column_titles\" entry, titles separated by \" | \", without line breaks. Do not describe lines, flourishes or stains. Year, month and village headings between records must each be a separate entry with its box.\n\nAll coordinates are absolute pixels of the 1143 x 1999 image, origin top left. Every box is [left, top, right, bottom] with left < right and top < bottom. For a surname in running text, first find its line, then box that word, not the given name before it.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"languages\": [\"..\"], \"other_text\": [..], \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"text_surname\": .., \"text_surname_box\": [..], \"columns\": [..], \"note\": ..}]}\n",
+ "kaina": 0.0680056,
+ "laikas_s": 27,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5801,
+  "cache_read_input_tokens": 3176,
+  "output_tokens": 4448,
+  "output_tokens_details": {
+   "thinking_tokens": 2292
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5801,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4448,
+    "cache_read_input_tokens": 3176,
+    "cache_creation_input_tokens": 5801,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5801
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "pabaiga": "end_turn",
+ "atsakymas": "{\"page_type\":\"single\",\"records_span_both_pages\":false,\"languages\":[\"Latin\"],\"other_text\":[{\"kind\":\"month\",\"box\":[160,20,1030,100],\"text\":\"Continuat Mensis 8ber Anni 1774\"},{\"kind\":\"month\",\"box\":[170,343,1085,455],\"text\":\"Inchoatur Mensis 9ber Anni 1774\"}],\"records\":[{\"nr\":null,\"record\":[55,105,1143,345],\"surname_box\":[390,165,565,208],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Gulbinas\",\"letter\":\"G\",\"letter2\":\"S\",\"columns\":[{\"text\":\"Die 31 Btus est Infans nne Josephus LL CC. Patr.\\nJoannis Gulbinas. Matr. Constantiæ Dom:\\nbrauckiæ. LL. Josephus Palukas de Kur[?]\\nmaycie. cum Veronica Watanciciu[?] de\\nAndroszuny.\"}],\"note\":null},{\"nr\":null,\"record\":[55,450,1143,630],\"surname_box\":[295,505,500,548],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Baguciunas\",\"letter\":\"B\",\"letter2\":null,\"columns\":[{\"text\":\"Die 1 Bta est Infans Nne Ludovica LL. CC. Patr. Joze:\\nphi Baguciunas Matr. Rozaliæ Czierniciæ\\nLL. Petrus Cierniewicz de Baywidzie cum\\nLudovica Cierniciæ de Draszeyskiæ[?].\"}],\"note\":null},{\"nr\":null,\"record\":[55,615,1143,770],\"surname_box\":[580,650,785,695],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Arcimowicz\",\"letter\":\"A\",\"letter2\":null,\"columns\":[{\"text\":\"Eodem Die Bta est Birgitta Theressia LL. CC. Patris\\nFrancisci [crossed out: Hryniewicz[?]] Arcimowicz Matr. Evæ\\nFedetorowna. LL. Joannes Czyz cum The:\\nressia Kozłowska OO de Civitate Jan.\"}],\"note\":null},{\"nr\":null,\"record\":[55,750,1143,915],\"surname_box\":[250,755,1143,865],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Alexerunas\",\"letter\":\"A\",\"letter2\":null,\"columns\":[{\"text\":\"Die 3. Btus est Stanislaus LL. CC. Patr. Josephi Alexe[?]:\\nrunas[?]. Matr. Annæ Krisciuniciæ de Burniszki\\nLL. Thomas Szlipaytis cum Theressia Alexu:\\nniciæ.\"}],\"note\":null},{\"nr\":null,\"record\":[65,915,1143,1080],\"surname_box\":[400,960,580,1005],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Dawgiałło\",\"letter\":\"D\",\"letter2\":null,\"columns\":[{\"text\":\"Die 5ta Bta est Anna Zophia LL. CC. Patr. Mar:\\ntiniani Dawgiałło Matr. Eumphrozynæ Ragie:\\nliciæ. LL. Jozephus Dowgiało cum Helena\\nWoyczkowa de Civit: Janiscen.\"}],\"note\":null},{\"nr\":null,\"record\":[60,1075,1143,1240],\"surname_box\":[395,1110,510,1155],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Alsis\",\"letter\":\"A\",\"letter2\":null,\"columns\":[{\"text\":\"Die 6ta Bta est Infans nne Petronilla LL. CC. Patr.\\nGeorgij Alsis Matr. Catharinæ Barsticiæ LL.\\nMatheus Srogiewicz cum Magdalena Petray:\\ntowa.\"}],\"note\":null},{\"nr\":null,\"record\":[35,1235,1143,1375],\"surname_box\":[410,1280,580,1325],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Sabayticiæ\",\"letter\":\"S\",\"letter2\":null,\"columns\":[{\"text\":\"# Eodem Die Bta est Cecylia Illegitimi Thor[?]. Matr.\\nCatharinæ Sabayticiæ. LL. Joannes Bandzia\\ncum Rozalia Kudłowa de Jakiszki.\"}],\"note\":null},{\"nr\":null,\"record\":[55,1370,1143,1515],\"surname_box\":[225,1410,350,1455],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Butkus\",\"letter\":\"B\",\"letter2\":null,\"columns\":[{\"text\":\"Die 10 Bta est Weronica LL. CC. Patr. Joannis\\nButkus Matr. Judith Tomaszauckiciæ. LL.\\nA.R.D. Victorinus Rodomański cum Helena\\nTomaszewska. de Stepine.\"}],\"note\":null},{\"nr\":null,\"record\":[40,1505,1143,1690],\"surname_box\":[230,1550,400,1598],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Szwarkus\",\"letter\":\"S\",\"letter2\":null,\"columns\":[{\"text\":\"Eodem Die Btus est Joannes LL. CC. Patr. Bartholomei\\nSzwarkus. Matr. Theressiæ Staszkiciæ de Zyniu:\\nny LL. Georgius Sthariejewski[?]. cum Anna Janowiczowa.\\nde Civit. Jan.\"}],\"note\":null},{\"nr\":null,\"record\":[35,1685,1143,1890],\"surname_box\":[465,1735,680,1785],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Zielonowicz\",\"letter\":\"Z\",\"letter2\":null,\"columns\":[{\"text\":\"Die 11 Bta est Infans Nne Elizabeth LL. CC. Patr.\\nG.D. Francisci Zielonowicz Matr. Rozaliæ\\nWirbicka. LL. M.D. Jozephus Dowiatt\\ncum G.D. Clara Alinkiewiczowa\"}],\"note\":null}]}",
+ "originalas": [
+  1887,
+  3299
+ ],
+ "originalo_sha256": "c8f32e69859e28ab68a55d527a1b7cbc01f84697d17aeb2b4e98658fa31b9cc1",
+ "patikra": []
+}
