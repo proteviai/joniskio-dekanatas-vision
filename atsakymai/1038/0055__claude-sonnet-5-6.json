@@ -1,0 +1,60 @@
+{
+ "byla": "1038",
+ "skenas": 55,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-29T12:07:25",
+ "vaizdas": [
+  1140,
+  2000
+ ],
+ "vaizdo_sha256": "e34cf6a4c3421a5e4bfaa0dcedb6df7acfea92748990589a747d593e6d68a82a",
+ "uzklausos_versija": "pilna-1",
+ "uzklausa": "The image is one scan (1140 x 2000 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nThis scan will be read only once, so extract EVERYTHING written on it. Two tasks: find every baptism record, and transcribe all the text.\n\nFind EVERY baptism record, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records (they go to \"other_text\"). One entry is one record, also for twins. If an entry is not a baptism (marriage, death, conversion, note), still return it as a record and add \"type\": \"marriage\" | \"death\" | \"other\"; omit \"type\" for baptisms. A cover, blank page or certification page has no records: return an empty list.\n\nTranscription rules: literal, in the original script and spelling, errors and abbreviations kept, nothing translated, expanded or modernised. Keep the line breaks of the page as \\n and hyphens at line ends as written. Write [...] for a word or part of a word you cannot read, and [lost] where the paper is torn, covered or cut off. Put [?] directly after a word you are unsure of, without a space. Never fill in what such records usually say; if the scribe left out a name or left a space, write [blank]. Copy abbreviations letter by letter (L.C., Bvi, Nne); leave out the strokes above them. Mark crossed-out text as [crossed out: ...] and later additions in another hand as [added: ...].\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the father's surname in the text (the mother's for an illegitimate child). Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script, on one line, line-break hyphens joined, no [?] or other marks. It must agree with your transcription. If only given names are written, or the surname is lost, use null for \"surname\", \"letter\" and \"surname_box\" and set \"note\" to \"no_surname\". Words for religion, estate or occupation (Luteranorum, Judaei, laboriosi) are not surnames. In older records the family surname is often underlined.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"text_surname\" and \"text_surname_box\": only when \"surname_place\" is \"margin\": the family's surname as in the running text, read independently of the margin, on one line, hyphens joined; null if none is written. Omit both keys when \"surname_place\" is \"text\".\n- \"columns\": every column of the record from left to right, the margin first, including number, day and month columns: [{\"box\": [..], \"text\": \"..\"}]. A record without ruled columns is one column: give only {\"text\": \"..\"} without \"box\". Skip empty columns. Together they must hold all the text of the record: child, parents, place, dates, priest, godparents, notes.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\n\"other_text\": everything written or printed outside the records: page and folio numbers, year, month and village headings, column titles, totals, certifications, signatures, stamps: [{\"kind\": \"page_number\" | \"year\" | \"month\" | \"village\" | \"column_titles\" | \"total\" | \"certification\" | \"signature\" | \"stamp\" | \"other\", \"box\": [..], \"text\": \"..\"}]. Give all printed column titles as ONE \"column_titles\" entry, titles separated by \" | \", without line breaks. Do not describe lines, flourishes or stains. Year, month and village headings between records must each be a separate entry with its box.\n\nAll coordinates are absolute pixels of the 1140 x 2000 image, origin top left. Every box is [left, top, right, bottom] with left < right and top < bottom. For a surname in running text, first find its line, then box that word, not the given name before it.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"languages\": [\"..\"], \"other_text\": [..], \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"text_surname\": .., \"text_surname_box\": [..], \"columns\": [..], \"note\": ..}]}\n",
+ "kaina": 0.0645269,
+ "laikas_s": 19,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8297,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 3127,
+  "output_tokens_details": {
+   "thinking_tokens": 595
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8297,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3127,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 8297,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8297
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "pabaiga": "end_turn",
+ "atsakymas": "{\"page_type\":\"single\",\"records_span_both_pages\":false,\"languages\":[\"Latin\"],\"other_text\":[{\"kind\":\"page_number\",\"box\":[985,30,1045,75],\"text\":\"27\"}],\"records\":[{\"nr\":null,\"record\":[10,75,1095,354],\"surname_box\":[35,198,250,248],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Bagociunas\",\"letter\":\"B\",\"letter2\":null,\"columns\":[{\"text\":\"Anno Domini 1776 D 14 Mensis Junij Ego Victor Radomanski\\nComend Ecclesiae Jan Baptisavi Infantem natu D 13 ejus-\\ndem Mensis manè circa horam 5tam ex Patre Josepho\\nBagociunas Matre Rosalia Ciernicia de villa Buywidzie\\nLegitimis Conjugibus, Cui nomen impositu est Petrus\\nPatrini fuerunt Casimirus Wargonas de civitate Ja\\nniscensi cu Veronica Jatalicia de Drązeykie oes ex Par Jan.\"}],\"note\":null},{\"nr\":null,\"record\":[65,350,1100,570],\"surname_box\":[660,412,815,448],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Deymentis\",\"letter\":\"D\",\"letter2\":null,\"columns\":[{\"text\":\"Anno Dni 1776 ig 15 Mensis Junij. Ego Casimirus Rytto Vicarius\\nEcclesiae Janiscensis baptisavi infantem Die 14 praesentis, hora 3tia\\npost meridiem natum ex Patre Stephano Deymentis, Matre Hele-\\nna Mikulska Legitimis Conjugibus Civibus Oppidi Janiszki,\\ncui impositum est nomen Joannes Franciscus. Patrini fue-\\nrunt ARD Michael Radziewicz Vicarius Ecclesiae Janiscensis\\nElisabeth Mikulska omnes de Civitate Janiszki.\"}],\"note\":null},{\"nr\":null,\"record\":[30,570,1095,808],\"surname_box\":[695,655,855,695],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Wieczas\",\"letter\":\"W\",\"letter2\":null,\"columns\":[{\"text\":\"Anno Domini 1776 D 15 Mensis Junij Ego Victor Radomański\\nComendarius Ecclesiae Jan Baptisavi Infantem natu pridie\\nmanè circa horam 5tam ex Patre Joanne Wieczas Matre Mag-\\ndalena Jonayticia Legitimis Conjugibus Cui nomen impositu\\nest Andreas Patrini fuerunt Andreas Wecławs cum Anna\\nWiedowa omnes de villa Kulpie et ex Parochia Janiscens\"}],\"note\":null},{\"nr\":null,\"record\":[30,803,1105,1040],\"surname_box\":[140,902,335,945],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Kubuldis\",\"letter\":\"K\",\"letter2\":null,\"columns\":[{\"text\":\"Ano Dni 1776 D 17 Junij Ego Michaël Radziewicz Vicar Ec-\\nclesiae Janiscensis baptisavi infantem D 17 circa horam\\nundecimam ante meridiem noctem natam ex Patre Ja-\\ncobo Kubuldis Matre Elizabetha Beleckiae de Villa\\nRimszele [added: Legitimorum] Cui nomen impositum est Barbara. Patrini fu-\\nerunt Matheus Klora de Villa Staniule cum Anna\\nGricunene de Villa Rimszele Omnes ex Parochia Janiscen\"}],\"note\":null},{\"nr\":null,\"record\":[35,1032,1085,1215],\"surname_box\":[385,1097,560,1132],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Arlawskas\",\"letter\":\"A\",\"letter2\":null,\"columns\":[{\"text\":\"Anno Dni 1776 ig 19 Mensis Junii Ego Casimirus Rytto Vicarius Ec-\\nclesiae Janiscensis baptisavi infantem die 18 Ejusdem hora 9ta na-\\ntum ex Patre Theodoro Arlawskas, Matre Margaretta Trutki-\\nae Legitimis Conjugibus, cui nomen impositum est Joannes.\\nPatrini fuerunt Jacobus Bartkiewicz, Dorotha Bernecka omnes\\nde Villa Naruny ex Parochia Janiscensi.\"}],\"note\":null},{\"nr\":null,\"record\":[30,1210,1100,1410],\"surname_box\":[715,1258,895,1298],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Lukawskas\",\"letter\":\"L\",\"letter2\":null,\"columns\":[{\"text\":\"Anno Dni 1776 ig 20 Mensis Junii. Ego Casimirus Rytto Vicarius\\nEcclesiae Janiscensis baptisavi infantem die 19 praesentis circa ho-\\nram 4tam mane natam ex Patre Stanislao Lukawskas, Matre\\nMagdalena Debeykayte Legitimis Conjugibus; cui nomen impo-\\nsitum est Elisabeth. Patrini fuerunt Bartholomeus Kiel-\\npszas Teressia Jotuliae omnes de Villa Jawneykie ex Par Jan.\"}],\"note\":null},{\"nr\":null,\"record\":[30,1408,1105,1690],\"surname_box\":[75,1515,1105,1595],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Zytartis\",\"letter\":\"Z\",\"letter2\":null,\"columns\":[{\"text\":\"Anno Domini 1776 D 20 Mensis Junij Ego Victor Radomanski\\nComend Ecclesiae Jan Baptisavi Infante natu D 19 ejus-\\ndem Mensis Nocte circa hora 4ta ex patre Josepho Zytar-\\ntis Matre Agatha Alexenavicia Legitimis Conjugibus Cui\\nnomen impositu Joanes Patrini fuerunt Geor Jakubis de ci\\nvitate Jan cu Teressia Jokisthenè de villa Krampie omnes\\nex par Jan.\"}],\"note\":null},{\"nr\":null,\"record\":[55,1680,1105,1895],\"surname_box\":[730,1720,835,1755],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Srogis\",\"letter\":\"S\",\"letter2\":null,\"columns\":[{\"text\":\"Anno Dni 1776 ig 21 Mensis Junij. Ego Casimirus Rytto Vicarius\\nEcclesiae Janiscensis baptisavi infantem Die eodem praesentis hora\\n4ta post meridiem natam ex Patre Michaele Srogis, Matre Ma-\\ngdalena Gryicie, Legitimis Conjugibus, cui nomen impositum\\nest Elisabeth Veronica. Patrini fuerunt Bartholomaeus\\nGryius, Catharina Zentawskienie omnes de Villa\\nBaruny ex Parochia Janiskensi.\"}],\"note\":null}]}",
+ "originalas": [
+  2185,
+  3830
+ ],
+ "originalo_sha256": "6eb4e0d4485023539cebbbddef19fc076e02f515bacbb24c58f09ca634906d79",
+ "patikra": []
+}
