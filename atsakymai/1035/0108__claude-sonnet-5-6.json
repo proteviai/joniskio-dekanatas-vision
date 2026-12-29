@@ -1,0 +1,51 @@
+{
+ "byla": "1035",
+ "skenas": 108,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-29T07:49:18",
+ "vaizdas": [
+  1197,
+  2000
+ ],
+ "uzklausa": "The image is one scan (1197 x 2000 px) from a Roman Catholic parish register of BIRTHS/BAPTISMS in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nFind EVERY baptism record on the scan, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records. A cover, blank page or certification page has no records: return an empty list.\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box [x1, y1, x2, y2] tightly around the family's surname as written for indexing. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the father's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\nAll coordinates are absolute pixels of this 1197 x 2000 image, origin top left.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"note\": ..}]}\n",
+ "kaina": 0.0365761,
+ "laikas_s": 13,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5019,
+  "cache_read_input_tokens": 3261,
+  "output_tokens": 1617,
+  "output_tokens_details": {
+   "thinking_tokens": 458
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5019,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1617,
+    "cache_read_input_tokens": 3261,
+    "cache_creation_input_tokens": 5019,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5019
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "atsakymas": "{\"page_type\":\"single\",\"records_span_both_pages\":false,\"records\":[\n{\"nr\":null,\"record\":[90,70,1150,165],\"surname_box\":[105,75,365,125],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Czepkowska\",\"letter\":\"C\",\"letter2\":null,\"note\":\"continued_from_previous\"},\n{\"nr\":null,\"record\":[40,150,1150,377],\"surname_box\":[660,212,745,281],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Klimas\",\"letter\":\"K\",\"letter2\":null,\"note\":null},\n{\"nr\":null,\"record\":[40,375,1150,559],\"surname_box\":[260,438,350,475],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Girant\",\"letter\":\"G\",\"letter2\":\"F\",\"note\":null},\n{\"nr\":null,\"record\":[40,553,1150,718],\"surname_box\":[190,608,360,646],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Kuprianow\",\"letter\":\"K\",\"letter2\":null,\"note\":null},\n{\"nr\":null,\"record\":[30,710,1150,830],\"surname_box\":[725,725,875,757],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Czuberkis\",\"letter\":\"C\",\"letter2\":null,\"note\":null},\n{\"nr\":null,\"record\":[40,826,1150,963],\"surname_box\":[497,858,650,890],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Kaniusza\",\"letter\":\"K\",\"letter2\":null,\"note\":null},\n{\"nr\":null,\"record\":[40,958,1155,1122],\"surname_box\":[660,995,785,1025],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Likutis\",\"letter\":\"L\",\"letter2\":\"S\",\"note\":null},\n{\"nr\":null,\"record\":[40,1118,1160,1262],\"surname_box\":[750,1140,835,1174],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Kudle\",\"letter\":\"K\",\"letter2\":null,\"note\":null},\n{\"nr\":null,\"record\":[40,1255,1160,1403],\"surname_box\":[845,1285,970,1320],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Juszkas\",\"letter\":\"J\",\"letter2\":\"I\",\"note\":\"unclear\"},\n{\"nr\":null,\"record\":[40,1398,1165,1522],\"surname_box\":[720,1403,860,1442],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Missewicz\",\"letter\":\"M\",\"letter2\":null,\"note\":null},\n{\"nr\":null,\"record\":[40,1515,1165,1643],\"surname_box\":[455,1550,630,1583],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Szlazewicz\",\"letter\":\"S\",\"letter2\":null,\"note\":null},\n{\"nr\":null,\"record\":[40,1634,1165,1760],\"surname_box\":[540,1670,640,1702],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Budrys\",\"letter\":\"B\",\"letter2\":null,\"note\":null},\n{\"nr\":null,\"record\":[40,1752,1165,1900],\"surname_box\":[525,1785,640,1817],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Betsza\",\"letter\":\"B\",\"letter2\":null,\"note\":null}\n]}"
+}
