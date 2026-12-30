@@ -26,6 +26,7 @@ Neapdoroti Claude Vision atsakymai, gauti skaitant Joniškio bažnyčios ir deka
 | 1041 | 1196/1/2 | 1703–1716 | 211 | sk. 1–287 |
 | 1006 | 1196/1/40 | 1860–1866 | 330 | visa knyga |
 | 1005 | 1196/1/37 | 1849–1860 | 487 | visa knyga |
+| 1028 | 1196/1/34 | 1845–1848 | 84 | visa knyga |
 
 Santuokų knygos: 1005, 1006, 1026, 1028. Visos kitos – gimimo.
 

@@ -1,0 +1,60 @@
+{
+ "byla": "1028",
+ "skenas": 53,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-30T14:26:27",
+ "vaizdas": [
+  1275,
+  2000
+ ],
+ "vaizdo_sha256": "c3001688e2c20a46bdbca99039d7f7c3c4845e328ae84470b0dbfd4f50fb2ed1",
+ "uzklausos_versija": "pilna-sant-1.0",
+ "uzklausa": "The image is one scan (1275 x 2000 px) from a Roman Catholic parish register of MARRIAGES in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nThis scan will be read only once, so extract EVERYTHING written on it. Two tasks: find every marriage record, and transcribe all the text.\n\nFind EVERY marriage record, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records (they go to \"other_text\"). One marriage is one record. If an entry is not a marriage (baptism, death, note), still return it as a record and add \"type\": \"baptism\" | \"death\" | \"other\"; omit \"type\" for marriages. A cover, blank page or certification page has no records: return an empty list.\n\nTranscription rules: literal, in the original script and spelling, errors and abbreviations kept, nothing translated, expanded or modernised. Keep the line breaks of the page as \\n and hyphens at line ends as written. Write [...] for a word or part of a word you cannot read, and [lost] where the paper is torn, covered or cut off. Put [?] directly after a word you are unsure of, without a space. Never fill in what such records usually say; if the scribe left out a name or left a space, write [blank]. Copy abbreviations letter by letter (L.C., Bvi, Nne); leave out the strokes above them. Mark crossed-out text as [crossed out: ...] and later additions in another hand as [added: ...].\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box tightly around the surname as written for indexing, normally the GROOM's. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the groom's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script, on one line, line-break hyphens joined, no [?] or other marks. It must agree with your transcription. If only given names are written, or the surname is lost, use null for \"surname\", \"letter\" and \"surname_box\" and set \"note\" to \"no_surname\". Words for religion, estate or occupation (Luteranorum, Judaei, laboriosi) are not surnames. In older records the family surname is often underlined.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null. If the beginning of the surname is lost, \"letter\" is null and \"surname\" is the part that is left.\n- \"text_surname\" and \"text_surname_box\": only when \"surname_place\" is \"margin\": the groom's surname as in the running text, read independently of the margin, on one line, hyphens joined; null if none is written. Omit both keys when \"surname_place\" is \"text\".\n- \"bride_surname\" and \"bride_surname_box\": the bride's own surname (maiden name, or the name she bore as a widow) as in the running text where the couple is named, on one line, hyphens joined; null if none is written.\n- \"columns\": every column of the record from left to right, the margin first, including number, day and month columns: [{\"box\": [..], \"text\": \"..\"}]. A record without ruled columns is one column: give only {\"text\": \"..\"} without \"box\". Skip empty columns. Together they must hold all the text of the record: banns, couple, ages, parents, places, dates, priest, witnesses, notes added later.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\n\"other_text\": everything written or printed outside the records: page and folio numbers, year, month and village headings, column titles, totals, certifications, signatures, stamps: [{\"kind\": \"page_number\" | \"year\" | \"month\" | \"village\" | \"column_titles\" | \"total\" | \"certification\" | \"signature\" | \"stamp\" | \"other\", \"box\": [..], \"text\": \"..\"}]. Give all printed column titles as ONE \"column_titles\" entry, titles separated by \" | \", without line breaks. Do not describe lines, flourishes or stains. Year, month and village headings between records must each be a separate entry with its box.\n\nAll coordinates are absolute pixels of the 1275 x 2000 image, origin top left. Every box is [left, top, right, bottom] with left < right and top < bottom. For a surname in running text, first find its line, then box that word, not the given name before it.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"languages\": [\"..\"], \"other_text\": [..], \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"text_surname\": .., \"text_surname_box\": [..], \"bride_surname\": .., \"bride_surname_box\": [..], \"columns\": [..], \"note\": ..}]}\n",
+ "kaina": 0.0726276,
+ "laikas_s": 32,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6244,
+  "cache_read_input_tokens": 3176,
+  "output_tokens": 4733,
+  "output_tokens_details": {
+   "thinking_tokens": 2338
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6244,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4733,
+    "cache_read_input_tokens": 3176,
+    "cache_creation_input_tokens": 6244,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6244
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "pabaiga": "end_turn",
+ "atsakymas": "{\"page_type\":\"single\",\"records_span_both_pages\":false,\"languages\":[\"Polish\"],\"other_text\":[{\"kind\":\"page_number\",\"box\":[1035,148,1085,190],\"text\":\"26\"},{\"kind\":\"column_titles\",\"box\":[40,200,1045,343],\"text\":\"№ | Datta zaślubienia. | Kiedy? gdzie? kto? i po wielu wyszłych zapowiedziach ślub błogosławił. | Jakich mianowicie nowozencow? iakiego urodzenia, stanu, wieku i Parafii oboie? | Kto z imienia i nazwiska oboich nowo-zaślubionych rodzice? i kto świadkowie mianowicie?\"},{\"kind\":\"month\",\"box\":[195,362,345,405],\"text\":\"Miesiąc\"},{\"kind\":\"month\",\"box\":[495,362,605,405],\"text\":\"May.\"},{\"kind\":\"other\",\"box\":[800,358,920,402],\"text\":\"Ditto.\"}],\"records\":[{\"nr\":18,\"record\":[35,355,1110,1098],\"surname_box\":[1055,825,1105,1055],\"surname_dir\":\"down\",\"surname_place\":\"margin\",\"surname\":\"Maczulow\",\"letter\":\"M\",\"letter2\":null,\"text_surname\":\"Maczulisa\",\"text_surname_box\":[522,430,665,462],\"bride_surname\":\"Szukiowną\",\"bride_surname_box\":[622,470,740,505],\"columns\":[{\"box\":[1055,825,1105,1055],\"text\":\"Maczulow.\"},{\"box\":[40,362,90,395],\"text\":\"18\"},{\"box\":[95,362,150,398],\"text\":\"9\"},{\"box\":[158,405,440,1070],\"text\":\"Roku panskiego Ty-\\nsiącznego Osmsetnego\\nczterdziestego Osmego\\nMca Maja dziewią-\\ntego dnia w Janiskim\\nRzymsko Katolickim\\nParafialnym Kosciele\\nX Dominik Opolski\\nWikary tegoż Koscio-\\nła po wyszłych trzech\\nZapowiedziach pier-\\nwszy dwudziestego\\npiątego dnia Mca\\nKwietnia, drugiey\\ndrugiego Maja trze-\\nci raz dziewiątego\\ndnia Mca Maja\\nw przytomnosci lu-\\ndu na Nabożenstwo\\nzgromadzonego.\"},{\"box\":[442,405,740,1055],\"text\":\"Pracowitych Kazimie-\\nrza Maczulisa młodzia-\\nna lat 20 ze wsi Buy-\\nwidz z Martą Szukiow-\\nną Panną lat 19 ze\\nwsi Dargiow oboji\\nParafii Janiskiey po\\nscisłym z obu stron na\\npismie uczynionym\\no przeszkodach do Mał-\\nżenstwo examinie\\ni po nie odkryciu znich\\nżadney nie mniey\\npo oswiadczeniu przez\\nNowożencow na tako-\\nwy związek wzajem-\\nnego zgodzenia się\\nznakami zewnętr-\\nnemi wyrażonego. -\"},{\"box\":[742,405,1045,1095],\"text\":\"Pracowitych Michała\\ni Teressy z Kudłow Ma-\\nczulow slubnych Mał-\\nżonkow Syna z pra-\\ncowitych Jozefata i Ana-\\nstazyi z Ponkow Szu-\\nkiow slubnych Mał-\\nżonkow Corką, przez\\nsłowo czas terazniey-\\nsze oznaczające zwią-\\nzkiem Małżenskim\\npołączył i ich w obli-\\ncu Koscioła uroczysci\\npobłogosławił przy\\nwiary godnych Swiad-\\nkach na ten cel uży-\\ntych mianowicie Ka-\\nzimierzu Maczulisie\\nJerzym Surwile Win-\\ncentym Maczulisie i\\nwielu innych. -\"}],\"note\":null},{\"nr\":19,\"record\":[35,1100,1120,1800],\"surname_box\":[1055,1270,1110,1545],\"surname_dir\":\"down\",\"surname_place\":\"margin\",\"surname\":\"Tylkiewiczow\",\"letter\":\"T\",\"letter2\":null,\"text_surname\":\"Tylkiewicza\",\"text_surname_box\":[462,1135,602,1170],\"bride_surname\":\"Karklówną\",\"bride_surname_box\":[460,1248,585,1280],\"columns\":[{\"box\":[1050,1270,1110,1740],\"text\":\"Tylkiewiczow\\nnbiu[?]\"},{\"box\":[40,1105,90,1135],\"text\":\"19.\"},{\"box\":[95,1102,150,1135],\"text\":\"25\"},{\"box\":[158,1105,440,1795],\"text\":\"Roku panskiego Ty-\\nsiącznego Osmsetne-\\ngo czterdziestego osme-\\ngo Mca Maja dwu-\\ndziestego piątego dnia\\nw Janiskim Rzym-\\nsko Katolickim Para-\\nfialnym Kosciele\\nX Jozef Jazdowski\\nWikary tegoż Koscioła\\npo wyszłych trzech\\nZapowiedziach pier-\\nwszy dziewiątego\\nDrugiey szesnastego\\ntrzeci raz dwu-\\ndziestego dnia Mca\\nMaja w przytom-\\nnosci ludu na Na-\\nbozenstwo zgro-\\nmadzonego.\"},{\"box\":[442,1105,738,1750],\"text\":\"Pracowitych Dominika\\nTylkiewicza młodzia-\\nna lat 27 ze wsi Gi-\\nminian, z Weroniką\\nKarklówną Panną\\nlat 23 ze wsi Wierszul\\noboji Parafii Janiskiey\\npo scisłym z obu stron\\nna pismie uczynionym\\no przeszkodach do Mał-\\nżenstwo examinie i\\npo nie odkryciu znich\\nżadney niemniey po\\noswiadczeniu się przez\\nNowożencow na tako-\\nwy związek wzajem-\\nnego zgodzenia się zna-\\nkami zewnętrznemi\\nwyrażonego. -\"},{\"box\":[735,1105,1045,1795],\"text\":\"Pracowitych Michała\\ni Maryanny z Driziow\\nTylkiewiczow slubnych\\nMałżonkow Syna z pra-\\ncowitych Filipa i Mag-\\ndaleny z Gałusow Kar-\\nklow slubnych Mał-\\nżonkow Corką przez sło-\\nwo czas teraznieysze\\noznaczające związkiem\\nMałżenskim połączył\\ni ich w obliczu Koscio-\\nła uroczysci pobłogo-\\nsławił przy wiary\\ngodnych Swiadkach\\nna ten cel użytych\\nmianowicie Jozefie\\nKorklusie Filipie Kor-\\nklusie Mateuszu Pło-\\ndzisie i wielu innych.\"}],\"note\":null}]}",
+ "originalas": [
+  2659,
+  4170
+ ],
+ "originalo_sha256": "e76db62338465b4b474cd87680d30298ecaa310d0848c50eaafd20fd34f9285c",
+ "patikra": []
+}

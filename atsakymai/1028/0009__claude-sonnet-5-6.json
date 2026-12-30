@@ -1,0 +1,60 @@
+{
+ "byla": "1028",
+ "skenas": 9,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-30T14:17:17",
+ "vaizdas": [
+  1275,
+  2000
+ ],
+ "vaizdo_sha256": "17a5913bef7aefb14bead4f302f6be5946ccc0ff56415f018238de351820121a",
+ "uzklausos_versija": "pilna-sant-1.0",
+ "uzklausa": "The image is one scan (1275 x 2000 px) from a Roman Catholic parish register of MARRIAGES in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nThis scan will be read only once, so extract EVERYTHING written on it. Two tasks: find every marriage record, and transcribe all the text.\n\nFind EVERY marriage record, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records (they go to \"other_text\"). One marriage is one record. If an entry is not a marriage (baptism, death, note), still return it as a record and add \"type\": \"baptism\" | \"death\" | \"other\"; omit \"type\" for marriages. A cover, blank page or certification page has no records: return an empty list.\n\nTranscription rules: literal, in the original script and spelling, errors and abbreviations kept, nothing translated, expanded or modernised. Keep the line breaks of the page as \\n and hyphens at line ends as written. Write [...] for a word or part of a word you cannot read, and [lost] where the paper is torn, covered or cut off. Put [?] directly after a word you are unsure of, without a space. Never fill in what such records usually say; if the scribe left out a name or left a space, write [blank]. Copy abbreviations letter by letter (L.C., Bvi, Nne); leave out the strokes above them. Mark crossed-out text as [crossed out: ...] and later additions in another hand as [added: ...].\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box tightly around the surname as written for indexing, normally the GROOM's. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the groom's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script, on one line, line-break hyphens joined, no [?] or other marks. It must agree with your transcription. If only given names are written, or the surname is lost, use null for \"surname\", \"letter\" and \"surname_box\" and set \"note\" to \"no_surname\". Words for religion, estate or occupation (Luteranorum, Judaei, laboriosi) are not surnames. In older records the family surname is often underlined.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null. If the beginning of the surname is lost, \"letter\" is null and \"surname\" is the part that is left.\n- \"text_surname\" and \"text_surname_box\": only when \"surname_place\" is \"margin\": the groom's surname as in the running text, read independently of the margin, on one line, hyphens joined; null if none is written. Omit both keys when \"surname_place\" is \"text\".\n- \"bride_surname\" and \"bride_surname_box\": the bride's own surname (maiden name, or the name she bore as a widow) as in the running text where the couple is named, on one line, hyphens joined; null if none is written.\n- \"columns\": every column of the record from left to right, the margin first, including number, day and month columns: [{\"box\": [..], \"text\": \"..\"}]. A record without ruled columns is one column: give only {\"text\": \"..\"} without \"box\". Skip empty columns. Together they must hold all the text of the record: banns, couple, ages, parents, places, dates, priest, witnesses, notes added later.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\n\"other_text\": everything written or printed outside the records: page and folio numbers, year, month and village headings, column titles, totals, certifications, signatures, stamps: [{\"kind\": \"page_number\" | \"year\" | \"month\" | \"village\" | \"column_titles\" | \"total\" | \"certification\" | \"signature\" | \"stamp\" | \"other\", \"box\": [..], \"text\": \"..\"}]. Give all printed column titles as ONE \"column_titles\" entry, titles separated by \" | \", without line breaks. Do not describe lines, flourishes or stains. Year, month and village headings between records must each be a separate entry with its box.\n\nAll coordinates are absolute pixels of the 1275 x 2000 image, origin top left. Every box is [left, top, right, bottom] with left < right and top < bottom. For a surname in running text, first find its line, then box that word, not the given name before it.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"languages\": [\"..\"], \"other_text\": [..], \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"text_surname\": .., \"text_surname_box\": [..], \"bride_surname\": .., \"bride_surname_box\": [..], \"columns\": [..], \"note\": ..}]}\n",
+ "kaina": 0.0643676,
+ "laikas_s": 38,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6244,
+  "cache_read_input_tokens": 3176,
+  "output_tokens": 3907,
+  "output_tokens_details": {
+   "thinking_tokens": 1840
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6244,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3907,
+    "cache_read_input_tokens": 3176,
+    "cache_creation_input_tokens": 6244,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6244
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "pabaiga": "end_turn",
+ "atsakymas": "{\"page_type\":\"single\",\"records_span_both_pages\":false,\"languages\":[\"Polish\"],\"other_text\":[{\"kind\":\"page_number\",\"box\":[1075,140,1105,180],\"text\":\"4\"},{\"kind\":\"column_titles\",\"box\":[60,200,1080,350],\"text\":\"№ | Datta zaślubienia. | Kiedy? gdzie? kto? i po wielu wyszłych zapowiedziach ślub błogosławił. | Jakich mianowicie nowozencow? iakiego urodzenia, stanu, wieku i Parafii oboie? | Kto z imienia i nazwiska oboich nowo-zaślubionych rodzice? i kto świadkowie mianowicie?\"}],\"records\":[{\"nr\":63,\"record\":[60,355,1085,1082],\"surname_box\":[476,390,770,452],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Kazimierayćia\",\"letter\":\"K\",\"letter2\":null,\"bride_surname\":\"Strumbarowną\",\"bride_surname_box\":[476,450,772,505],\"columns\":[{\"box\":[62,360,115,410],\"text\":\"63.\"},{\"box\":[115,360,182,410],\"text\":\"12\"},{\"box\":[182,355,470,1020],\"text\":\"Roku tysiącznego\\nOśmsetnego czterdzie-\\nstego szostego mca Listo-\\npada dwunastego\\ndnia w Janiszkach Rzy-\\nmskoKatolickim Para-\\nfialnym kosciele X\\nFranciszek Kniypowicz\\nwikary tegoż kościoła\\npo wyszłych trzech zapo-\\nwiedziach 1ej dnia\\npierwszego 2ej dnia\\ntrzeciego 3ej dnia\\ndziesiątego mca Li-\\nstopada w przytom-\\nnosci ludu na nabo-\\nżeństwo zgromadzo-\\nnego. -\"},{\"box\":[470,360,772,1080],\"text\":\"Pracowitych Juzepa Ka-\\nzimierayćia młodzia\\nna lat 30. ze wsi Ri-\\nwoyń z Urszulą Strum-\\nbarowną panną lat 22\\nze wsi Nurayć para-\\nfian kościoła Janis-\\nkiego po ścisłym obu\\nstron na pismie o\\nprzeszkodach do mał-\\nżenstwa uczynionym\\nexaminie i po nieodkry-\\nciu z nich żadnej ni-\\nmniey po Oswiadcze-\\nniu przez nowożeńców\\nna takowy związek\\nwzaiemnego zgodzenia\\nsię znakami zewnętrz-\\nnemi wyrażonego\"},{\"box\":[772,360,1085,1082],\"text\":\"Pracowitych Kazimie-\\nrza i Barbary z Poczów\\nKazimierayćiów ślub-\\nnych małżonków syna\\nz pracowitych Mar-\\ncina i Urszuli z Karol-\\nlewiczów Strumbarow\\nslubnych małżonków\\ncórką przez słowa czas\\nterazniejszy oznacza-\\niące związkiem mał-\\nżenskim Połączył\\nich w obliczu Koscio-\\nła uroczyscie pobło-\\ngosławił przy świad-\\nkach pracowitych Michale\\nOponie Raylunasie\\nWincentym Woyszkuni\\ni wielu innych\"}],\"note\":null},{\"nr\":64,\"record\":[60,1083,1100,1775],\"surname_box\":[540,1135,665,1165],\"surname_dir\":\"horizontal\",\"surname_place\":\"text\",\"surname\":\"Bandzia\",\"letter\":\"B\",\"letter2\":null,\"bride_surname\":\"Rumuciówną\",\"bride_surname_box\":[505,1190,712,1222],\"columns\":[{\"box\":[62,1090,115,1130],\"text\":\"64.\"},{\"box\":[115,1090,182,1130],\"text\":\"12.\"},{\"box\":[182,1085,470,1740],\"text\":\"Roku tysiącz-\\nnego Ośmsetnego czter-\\ndziestego szostego mca\\nListopada dwunaste-\\ngo dnia w Janiszk.\\nRzymskoKatolic-\\nkim Parafialnym ko-\\nsciele X Franciszek\\nKniypowicz po wyszł-\\ntych trzech zapowie-\\ndziach 1ej dnia\\npierwszego 2ej\\ndnia trzeciego. 3ej\\ndnia dziesiątego\\nmca Listopada\\nw przytomności ludu\\nna nabożeństwo\\nzgromadzonego,\"},{\"box\":[470,1100,772,1765],\"text\":\"Pracowitych Jozefa\\nta[?] Bandzia młodzia-\\nna lat 24. z Ludwi-\\nką Rumuciówną panną\\nlat 21. oboie ze wsi Szu-\\nwoyć parafii Janis-\\nkiey po ścisłym obu\\nstron na pismie o prze-\\nszkodach do mał-\\nżeństwa uczynionym\\nexaminie i po nieod-\\nkryciu z nich żadney\\nnie mniey po oświad-\\nczeniu przez nowożeń-\\nców na takowy zwią-\\nzek wzaiemnego zgodze-\\nnia się znakami zewnę-\\ntrznemi wyrażonego\"},{\"box\":[772,1115,1100,1775],\"text\":\"Pracowitych Marci-\\nna i Anny ze Bauków[?]\\nBandziów ślubnych\\nmałżonków syna z\\npracowitemi Jozefa i\\nAnny z Krysztopa-\\nciów Rumuciów ślub-\\nnych małżonków córką\\nprzez słowa czas te-\\nraźniejszy oznacza-\\niące, związkiem mał-\\nżenskim Połączył i\\nich w obliczu kościoła\\nuroczyscie pobłogosła-\\nwił przy świadkach\\npracowitych Piotrze\\nDubińskim Szymonie\\nWencutin i wielu innych\"}],\"note\":null}]}",
+ "originalas": [
+  2659,
+  4170
+ ],
+ "originalo_sha256": "7056bc5c14024464796c0929eec9e7a3d9ed4d3ca8eb52bc2daef5d03eeeef04",
+ "patikra": []
+}
