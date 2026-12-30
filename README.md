@@ -1,6 +1,6 @@
 # Joniškio metrikų knygos: neapdoroti Vision skaitymai
 
-Neapdoroti Claude Vision atsakymai, gauti skaitant Joniškio bažnyčios ir dekanato gimimo metrikų knygų skenus. Laikomi tam, kad vėliau juos būtų galima apdoroti kitu algoritmu, skenų neskaitant iš naujo.
+Neapdoroti Claude Vision atsakymai, gauti skaitant Joniškio bažnyčios ir dekanato gimimo ir santuokų metrikų knygų skenus. Laikomi tam, kad vėliau juos būtų galima apdoroti kitu algoritmu, skenų neskaitant iš naujo.
 
 **Tai mašininis skaitymas, žmogaus netikrintas.** Pavardės ir numeriai gali būti klaidingi, langeliai kartais nukerpa pavardę. Patikrinti ir patikslinti duomenys čia nededami.
 
@@ -26,12 +26,15 @@ Neapdoroti Claude Vision atsakymai, gauti skaitant Joniškio bažnyčios ir deka
 | 1041 | 1196/1/2 | 1703–1716 | 211 | sk. 1–287 |
 | 1006 | 1196/1/40 | 1860–1866 | 330 | visa knyga |
 
+Santuokų knygos: 1005, 1006, 1026, 1028. Visos kitos – gimimo.
+
 Aplanke `bandymas/` yra 22 skenai iš įvairių 1794–1868 m. knygų, kiekvienas skaitytas dviem modeliais (Opus ir Sonnet).
 
-## Dvi užklausos
+## Užklausos
 
 - **`pavardes`** (skaityta iki 2026-12-29 ryto): įrašų ir pavardžių langeliai, pavardė, pirma raidė, įrašo numeris. Įrašo teksto **nėra**.
 - **`pilna-…`** (nuo 2026-12-29): visas skeno tekstas originalia rašyba su eilučių lūžiais, pagal stulpelius; pavardė paraštėje ir pavardė tekste atskirai; antraštės, puslapių numeriai, parašai (`other_text`); visų jų langeliai. Žymos tekste: `[...]` – neįskaitoma, `[lost]` – lapas nuplėštas ar uždengtas, `[blank]` – raštininko palikta tuščia ar praleista, `[?]` po žodžio – skaitymas abejotinas, `[crossed out: …]`, `[added: …]`.
+- **`pilna-sant-…`** (santuokų knygos): tas pats visas tekstas; pagrindinė pavardė yra jaunikio, nuotakos pavardė ir jos langelis – laukuose `bride_surname` ir `bride_surname_box`.
 
 Kuria užklausa skaitytas skenas, rodo `skenai.tsv` stulpelis `uzklausa`; visa užklausa yra kiekviename faile. Skaitymo skriptas – `irankiai/vision_uzklausa.py`.
 
@@ -57,6 +60,6 @@ Dydžiai yra `skenai.tsv`. Patys skenai čia nededami, juos pagal `iiif` nuorod�
 
 ## English
 
-Raw, unverified Claude Vision responses for scans of Joniškis (Lithuania) Roman Catholic birth registers, one JSON file per scan, with the model, date, full prompt and sent image size. Box coordinates refer to the downscaled image that was sent; `skenai.tsv` has both sizes and links to the original scans. Its column `uzklausa` tells which prompt was used: `pavardes` = surnames and boxes only, `pilna-…` = full literal transcription of the scan with boxes.
+Raw, unverified Claude Vision responses for scans of Joniškis (Lithuania) Roman Catholic birth and marriage registers (books 1005, 1006, 1026 and 1028 are marriages), one JSON file per scan, with the model, date, full prompt and sent image size. Box coordinates refer to the downscaled image that was sent; `skenai.tsv` has both sizes and links to the original scans. Its column `uzklausa` tells which prompt was used: `pavardes` = surnames and boxes only, `pilna-…` = full literal transcription of the scan with boxes.
 
 Licencija / License: CC BY 4.0. Svetainė / Website: https://proteviai.github.io/joniskio-dekanatas/
