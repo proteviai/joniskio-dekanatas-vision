@@ -1,6 +1,6 @@
 """Vieno metrikų knygos skeno skaitymas su Claude Vision: visas tekstas, pavardės, koordinatės (nuo 2026-12-29).
 
-    python vision_uzklausa.py skenas.jpg atsakymas.json
+    python vision_uzklausa.py skenas.jpg atsakymas.json [gim|sant]      # gimimai (numatyta) arba santuokos
 
 Reikia Python 3.10+, Pillow ir prijungto Claude Code (`claude`). Skenas sumažinamas iki dydžio, kurio modelio serveris
 nebemažina, todėl koordinatės yra siųsto vaizdo pikseliai (laukas "vaizdas"; originalo dydis - "originalas").
@@ -56,6 +56,34 @@ Reply with JSON only, no other text:
 """
 
 
+# Santuokos - ta pati užklausa, pakeista tik tai, kas skiriasi: paraštėje jaunikio pavardė, nuotakos - tik tekste.
+SANT_KEITIMAI = [
+    ("BIRTHS/BAPTISMS", "MARRIAGES"),
+    ("find every baptism record", "find every marriage record"),
+    ("Find EVERY baptism record", "Find EVERY marriage record"),
+    ('One entry is one record, also for twins. If an entry is not a baptism (marriage, death, conversion, note), still return it as a record and add "type": "marriage" | "death" | "other"; omit "type" for baptisms.',
+     'One marriage is one record. If an entry is not a marriage (baptism, death, note), still return it as a record and add "type": "baptism" | "death" | "other"; omit "type" for marriages.'),
+    ("box tightly around the family's surname as written for indexing.", "box tightly around the surname as written for indexing, normally the GROOM's."),
+    ("box the father's surname in the text (the mother's for an illegitimate child)", "box the groom's surname in the text"),
+    ("the family's surname as in the running text, read independently of the margin", "the groom's surname as in the running text, read independently of the margin"),
+    ('- "columns": every column', '- "bride_surname" and "bride_surname_box": the bride\'s own surname (maiden name, or the name she bore as a widow) as in the running text where the couple is named, on one line, hyphens joined; null if none is written.\n- "columns": every column'),
+    ("child, parents, place, dates, priest, godparents, notes", "banns, couple, ages, parents, places, dates, priest, witnesses, notes added later"),
+    ('"text_surname_box": [..], "columns"', '"text_surname_box": [..], "bride_surname": .., "bride_surname_box": [..], "columns"'),
+]
+
+
+def _keisk(t: str, keitimai: list[tuple[str, str]]) -> str:
+    for a, b in keitimai:
+        if t.count(a) != 1:
+            raise ValueError(f"užklausoje turi būti lygiai kartą: {a}")
+        t = t.replace(a, b)
+    return t
+
+
+UZKLAUSOS = {"gim": UZKLAUSA, "sant": _keisk(UZKLAUSA, SANT_KEITIMAI)}
+VERSIJOS = {"gim": VERSIJA, "sant": "pilna-sant-1.0"}
+
+
 def dydis(w: int, h: int, me: int = 2000, mt: int = 4784) -> tuple[int, int]:
     """Didžiausias dydis, kurio serveris nebemažina: koordinatės lieka mūsų vaizdo."""
     k = min(1.0, me / max(w, h))
@@ -82,7 +110,7 @@ def tikrink(d: dict, w: int, h: int) -> list[str]:
                                   and -5 <= b[0] < b[2] <= w + 5 and -5 <= b[1] < b[3] <= h + 5):
             bloga.append(f"{kur}: rėmelis {b}")
     for i, r in enumerate(d["records"], 1):
-        for k in ("record", "surname_box", "text_surname_box"):
+        for k in ("record", "surname_box", "text_surname_box", "bride_surname_box"):
             remelis(f"{i} {k}", r.get(k))
         st = r.get("columns") or []
         for j, c in enumerate(st, 1):
@@ -90,7 +118,7 @@ def tikrink(d: dict, w: int, h: int) -> list[str]:
         visas = _sulietas("\n".join(c.get("text") or "" for c in st))
         if not visas:
             bloga.append(f"{i}: nėra teksto")
-        for k in ("surname", "text_surname"):
+        for k in ("surname", "text_surname", "bride_surname"):
             if r.get(k) and _sulietas(r[k]) not in visas:
                 bloga.append(f"{i} {k}: {r[k]} nerasta tekste")
     for i, x in enumerate(d.get("other_text") or [], 1):
@@ -98,10 +126,10 @@ def tikrink(d: dict, w: int, h: int) -> list[str]:
     return bloga
 
 
-def klausk(jpg: bytes, modelis: str = MODELIS) -> tuple[dict, list[dict]]:
+def klausk(jpg: bytes, modelis: str = MODELIS, ivykis: str = "gim") -> tuple[dict, list[dict]]:
     """Viena užklausa be įrankių ir be projekto konteksto -> (atsakymo įrašas, claude įvykiai)."""
     w, h = Image.open(io.BytesIO(jpg)).size
-    q = UZKLAUSA.format(w=w, h=h)
+    q = UZKLAUSOS[ivykis].format(w=w, h=h)
     zin = {"type": "user", "message": {"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(jpg).decode()}},
         {"type": "text", "text": q}]}}
@@ -117,20 +145,20 @@ def klausk(jpg: bytes, modelis: str = MODELIS) -> tuple[dict, list[dict]]:
     if not rez or rez.get("is_error"):
         return {"klaida": f"rc={r.returncode} {(rez or {}).get('result')} {r.stderr[-300:]}"}, ev
     return {"modelis": modelis, "modeliai": list(rez.get("modelUsage", {})), "data": dt.datetime.now().isoformat(timespec="seconds"),
-            "vaizdas": [w, h], "vaizdo_sha256": hashlib.sha256(jpg).hexdigest(), "uzklausos_versija": VERSIJA, "uzklausa": q,
+            "vaizdas": [w, h], "vaizdo_sha256": hashlib.sha256(jpg).hexdigest(), "uzklausos_versija": VERSIJOS[ivykis], "uzklausa": q,
             "kaina": rez["total_cost_usd"], "laikas_s": round(time.time() - t), "usage": rez["usage"],
             "pabaiga": rez.get("stop_reason"), "atsakymas": rez["result"]}, ev
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4) or sys.argv[3:] and sys.argv[3] not in UZKLAUSOS:
         print(__doc__)
         return 2
     b = Path(sys.argv[1]).read_bytes()
     im = Image.open(io.BytesIO(b)).convert("RGB")
     o = io.BytesIO()
     im.resize(dydis(*im.size), Image.LANCZOS).save(o, "JPEG", quality=88)
-    r, _ = klausk(o.getvalue())
+    r, _ = klausk(o.getvalue(), ivykis=(sys.argv[3:] or ["gim"])[0])
     if "klaida" in r:
         print(r["klaida"])
         return 1
