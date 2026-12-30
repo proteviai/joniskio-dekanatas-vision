@@ -1,0 +1,60 @@
+{
+ "byla": "1005",
+ "skenas": 487,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-30T14:11:23",
+ "vaizdas": [
+  1427,
+  2000
+ ],
+ "vaizdo_sha256": "07ff95312b9e98073c8eaf3b457f15d2dc87768710364a4be59a3cf6ffbc3d67",
+ "uzklausos_versija": "pilna-sant-1.0",
+ "uzklausa": "The image is one scan (1427 x 2000 px) from a Roman Catholic parish register of MARRIAGES in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nThis scan will be read only once, so extract EVERYTHING written on it. Two tasks: find every marriage record, and transcribe all the text.\n\nFind EVERY marriage record, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records (they go to \"other_text\"). One marriage is one record. If an entry is not a marriage (baptism, death, note), still return it as a record and add \"type\": \"baptism\" | \"death\" | \"other\"; omit \"type\" for marriages. A cover, blank page or certification page has no records: return an empty list.\n\nTranscription rules: literal, in the original script and spelling, errors and abbreviations kept, nothing translated, expanded or modernised. Keep the line breaks of the page as \\n and hyphens at line ends as written. Write [...] for a word or part of a word you cannot read, and [lost] where the paper is torn, covered or cut off. Put [?] directly after a word you are unsure of, without a space. Never fill in what such records usually say; if the scribe left out a name or left a space, write [blank]. Copy abbreviations letter by letter (L.C., Bvi, Nne); leave out the strokes above them. Mark crossed-out text as [crossed out: ...] and later additions in another hand as [added: ...].\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box tightly around the surname as written for indexing, normally the GROOM's. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the groom's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script, on one line, line-break hyphens joined, no [?] or other marks. It must agree with your transcription. If only given names are written, or the surname is lost, use null for \"surname\", \"letter\" and \"surname_box\" and set \"note\" to \"no_surname\". Words for religion, estate or occupation (Luteranorum, Judaei, laboriosi) are not surnames. In older records the family surname is often underlined.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null. If the beginning of the surname is lost, \"letter\" is null and \"surname\" is the part that is left.\n- \"text_surname\" and \"text_surname_box\": only when \"surname_place\" is \"margin\": the groom's surname as in the running text, read independently of the margin, on one line, hyphens joined; null if none is written. Omit both keys when \"surname_place\" is \"text\".\n- \"bride_surname\" and \"bride_surname_box\": the bride's own surname (maiden name, or the name she bore as a widow) as in the running text where the couple is named, on one line, hyphens joined; null if none is written.\n- \"columns\": every column of the record from left to right, the margin first, including number, day and month columns: [{\"box\": [..], \"text\": \"..\"}]. A record without ruled columns is one column: give only {\"text\": \"..\"} without \"box\". Skip empty columns. Together they must hold all the text of the record: banns, couple, ages, parents, places, dates, priest, witnesses, notes added later.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\n\"other_text\": everything written or printed outside the records: page and folio numbers, year, month and village headings, column titles, totals, certifications, signatures, stamps: [{\"kind\": \"page_number\" | \"year\" | \"month\" | \"village\" | \"column_titles\" | \"total\" | \"certification\" | \"signature\" | \"stamp\" | \"other\", \"box\": [..], \"text\": \"..\"}]. Give all printed column titles as ONE \"column_titles\" entry, titles separated by \" | \", without line breaks. Do not describe lines, flourishes or stains. Year, month and village headings between records must each be a separate entry with its box.\n\nAll coordinates are absolute pixels of the 1427 x 2000 image, origin top left. Every box is [left, top, right, bottom] with left < right and top < bottom. For a surname in running text, first find its line, then box that word, not the given name before it.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"languages\": [\"..\"], \"other_text\": [..], \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"text_surname\": .., \"text_surname_box\": [..], \"bride_surname\": .., \"bride_surname_box\": [..], \"columns\": [..], \"note\": ..}]}\n",
+ "kaina": 0.0413476,
+ "laikas_s": 19,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6604,
+  "cache_read_input_tokens": 3176,
+  "output_tokens": 1461,
+  "output_tokens_details": {
+   "thinking_tokens": 650
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6604,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1461,
+    "cache_read_input_tokens": 3176,
+    "cache_creation_input_tokens": 6604,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6604
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "pabaiga": "end_turn",
+ "atsakymas": "{\"page_type\":\"no_records\",\"records_span_both_pages\":false,\"languages\":[\"Lithuanian\"],\"other_text\":[{\"kind\":\"certification\",\"box\":[76,355,1377,475],\"text\":\"Byloje sunumeruota 244/ du šimtai keturiasdešimt keturi/\\nlapų (ai).\\n(skaitmenimis ir žodžiais)\"},{\"kind\":\"certification\",\"box\":[76,488,1373,608],\"text\":\"Iš jų:\\nraidiniai lapai 98 a, b, 145 a, b, 218 a, b\"},{\"kind\":\"certification\",\"box\":[76,620,1373,700],\"text\":\"praleisti numeriai 49, 133\"},{\"kind\":\"certification\",\"box\":[60,715,1400,805],\"text\":\"lapai su fiziniais trūkumais numeriai (blogai išskaitomi, lieti rašalu ir t. t.) Tekstas pažeistas\\nsurišimo virvele vietose\"},{\"kind\":\"certification\",\"box\":[165,815,1374,875],\"text\":\"vidaus apyrašo lapų (ai).\\n(skaitmenimis ir žodžiais)\"},{\"kind\":\"certification\",\"box\":[72,905,1375,962],\"text\":\"Pastabos L. 2-9 – iširę iš įrišimo. Smalkos antspaudas l. 240.\"},{\"kind\":\"certification\",\"box\":[57,1418,505,1522],\"text\":\"fondų saugotojas\\n(bylą sunumeravusio asmens pareigos)\"},{\"kind\":\"signature\",\"box\":[615,1445,905,1522],\"text\":\"[...]\\n(parašas)\"},{\"kind\":\"signature\",\"box\":[960,1440,1405,1530],\"text\":\"Ramarejevas[?]\\n(v., pavardė)\"},{\"kind\":\"certification\",\"box\":[68,1540,428,1615],\"text\":\"2001 3 7\\n(data)\"},{\"kind\":\"certification\",\"box\":[1090,1598,1300,1637],\"text\":\"2006-12-19\"},{\"kind\":\"stamp\",\"box\":[1075,1635,1265,1692],\"text\":\"Vyriausioji archyvistė\\nKristina Jurginytė\"},{\"kind\":\"signature\",\"box\":[1080,1695,1225,1790],\"text\":\"[...]\"},{\"kind\":\"other\",\"box\":[64,1918,367,1943],\"text\":\"UAB \\\"Firidas\\\". 1999. 932. 10000.\"}],\"records\":[]}",
+ "originalas": [
+  2126,
+  2979
+ ],
+ "originalo_sha256": "195fdaa619db6bc3d9defb01154f0a8221495e324647d4800ef863405a10f68a",
+ "patikra": []
+}

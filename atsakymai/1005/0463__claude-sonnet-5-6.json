@@ -1,0 +1,60 @@
+{
+ "byla": "1005",
+ "skenas": 463,
+ "modelis": "claude-sonnet-5-6",
+ "modeliai": [
+  "claude-sonnet-5-6"
+ ],
+ "data": "2026-12-30T14:06:10",
+ "vaizdas": [
+  1220,
+  2000
+ ],
+ "vaizdo_sha256": "97e8f721630aaefaa01e48ca975b3931e3418a668fe5bcd73ffcf10d0b272c29",
+ "uzklausos_versija": "pilna-sant-1.0",
+ "uzklausa": "The image is one scan (1220 x 2000 px) from a Roman Catholic parish register of MARRIAGES in Lithuania (18th-19th century; Russian, Polish or Latin handwriting). It shows either one page or an open spread of two pages.\n\nThis scan will be read only once, so extract EVERYTHING written on it. Two tasks: find every marriage record, and transcribe all the text.\n\nFind EVERY marriage record, in reading order. Missing a record is the worst error. Do not invent records: headers, column titles, month titles, page totals, certifications and signatures are not records (they go to \"other_text\"). One marriage is one record. If an entry is not a marriage (baptism, death, note), still return it as a record and add \"type\": \"baptism\" | \"death\" | \"other\"; omit \"type\" for marriages. A cover, blank page or certification page has no records: return an empty list.\n\nTranscription rules: literal, in the original script and spelling, errors and abbreviations kept, nothing translated, expanded or modernised. Keep the line breaks of the page as \\n and hyphens at line ends as written. Write [...] for a word or part of a word you cannot read, and [lost] where the paper is torn, covered or cut off. Put [?] directly after a word you are unsure of, without a space. Never fill in what such records usually say; if the scribe left out a name or left a space, write [blank]. Copy abbreviations letter by letter (L.C., Bvi, Nne); leave out the strokes above them. Mark crossed-out text as [crossed out: ...] and later additions in another hand as [added: ...].\n\nFor each record return:\n- \"nr\": the record number if you can actually see it (integer), else null. Do not fill it in from the sequence.\n- \"record\": box [x1, y1, x2, y2] of the WHOLE record: every column and all text of it, margin included. In some forms one record runs across both pages of the spread, in others each page has its own records; decide from the page.\n- \"surname_box\": box tightly around the surname as written for indexing, normally the GROOM's. In 19th-century forms this is normally in the left or right margin beside the record, often written VERTICALLY (rotated 90 degrees), often after or next to the record number. If there is no such margin entry, box the groom's surname in the text. Include the complete word(s); too wide is better than cut off.\n- \"surname_dir\": \"up\" (vertical, reads bottom to top), \"down\" (vertical, reads top to bottom) or \"horizontal\".\n- \"surname_place\": \"margin\" or \"text\".\n- \"surname\": your best reading in the original script, on one line, line-break hyphens joined, no [?] or other marks. It must agree with your transcription. If only given names are written, or the surname is lost, use null for \"surname\", \"letter\" and \"surname_box\" and set \"note\" to \"no_surname\". Words for religion, estate or occupation (Luteranorum, Judaei, laboriosi) are not surnames. In older records the family surname is often underlined.\n- \"letter\": first letter of the surname, in the original script; \"letter2\": second candidate if unsure, else null. If the beginning of the surname is lost, \"letter\" is null and \"surname\" is the part that is left.\n- \"text_surname\" and \"text_surname_box\": only when \"surname_place\" is \"margin\": the groom's surname as in the running text, read independently of the margin, on one line, hyphens joined; null if none is written. Omit both keys when \"surname_place\" is \"text\".\n- \"bride_surname\" and \"bride_surname_box\": the bride's own surname (maiden name, or the name she bore as a widow) as in the running text where the couple is named, on one line, hyphens joined; null if none is written.\n- \"columns\": every column of the record from left to right, the margin first, including number, day and month columns: [{\"box\": [..], \"text\": \"..\"}]. A record without ruled columns is one column: give only {\"text\": \"..\"} without \"box\". Skip empty columns. Together they must hold all the text of the record: banns, couple, ages, parents, places, dates, priest, witnesses, notes added later.\n- \"note\": null, or \"continues_next\" (the text really goes on on another page) / \"continued_from_previous\" (the top entry is the rest of a record begun earlier) / \"unclear\" / \"no_surname\".\n\n\"other_text\": everything written or printed outside the records: page and folio numbers, year, month and village headings, column titles, totals, certifications, signatures, stamps: [{\"kind\": \"page_number\" | \"year\" | \"month\" | \"village\" | \"column_titles\" | \"total\" | \"certification\" | \"signature\" | \"stamp\" | \"other\", \"box\": [..], \"text\": \"..\"}]. Give all printed column titles as ONE \"column_titles\" entry, titles separated by \" | \", without line breaks. Do not describe lines, flourishes or stains. Year, month and village headings between records must each be a separate entry with its box.\n\nAll coordinates are absolute pixels of the 1220 x 2000 image, origin top left. Every box is [left, top, right, bottom] with left < right and top < bottom. For a surname in running text, first find its line, then box that word, not the given name before it.\n\nReply with JSON only, no other text:\n{\"page_type\": \"single\" | \"spread\" | \"no_records\", \"records_span_both_pages\": true | false, \"languages\": [\"..\"], \"other_text\": [..], \"records\": [{\"nr\": .., \"record\": [..], \"surname_box\": [..], \"surname_dir\": \"..\", \"surname_place\": \"..\", \"surname\": \"..\", \"letter\": \"..\", \"letter2\": .., \"text_surname\": .., \"text_surname_box\": [..], \"bride_surname\": .., \"bride_surname_box\": [..], \"columns\": [..], \"note\": ..}]}\n",
+ "kaina": 0.0530216,
+ "laikas_s": 29,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6100,
+  "cache_read_input_tokens": 3176,
+  "output_tokens": 2830,
+  "output_tokens_details": {
+   "thinking_tokens": 603
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6100,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2830,
+    "cache_read_input_tokens": 3176,
+    "cache_creation_input_tokens": 6100,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6100
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "pabaiga": "end_turn",
+ "atsakymas": "{\"page_type\":\"single\",\"records_span_both_pages\":false,\"languages\":[\"Russian\"],\"other_text\":[{\"kind\":\"page_number\",\"box\":[980,55,1050,100],\"text\":\"229.\"},{\"kind\":\"column_titles\",\"box\":[28,115,1076,248],\"text\":\"N. | Число вѣнчанія. | Когда, гдѣ, кто, и по сколькихъ оглошеніяхъ вѣнчалъ бракъ? | Какихъ именно новобрачныхъ, какого состоянія, званія, возраста и Прихода? | Кто именно родители новобрачныхъ и какіе Поручители или Свидѣтели?\"},{\"kind\":\"year\",\"box\":[150,1002,1085,1075],\"text\":\"1860 Годъ Мѣсяцъ Январь\"}],\"records\":[{\"nr\":88,\"record\":[25,255,1078,995],\"surname_box\":[28,295,70,710],\"surname_dir\":\"up\",\"surname_place\":\"margin\",\"surname\":\"Рышвдюса\",\"letter\":\"Р\",\"letter2\":null,\"text_surname\":\"Рышвдюса\",\"text_surname_box\":[548,305,682,345],\"bride_surname\":\"Шляновною\",\"bride_surname_box\":[525,415,690,455],\"columns\":[{\"box\":[25,255,75,720],\"text\":\"88.\\nРышвдюса съ Шляновского[?].\"},{\"box\":[75,255,125,310],\"text\":\"24\"},{\"box\":[125,255,388,995],\"text\":\"Тысяча восемсотъ\\nпятьдесятъ де-\\nвятого года Ноя-\\nбря 24. дня въ Я-\\nнишскомъ при-\\nходскомъ Р. К. Ко-\\nстелѣ викарный\\nонаго Кс. Гедвил-\\nло по троекрат-\\nномъ изъ амвона\\nоглошеній при\\nнародномъ собра-\\nніи а именно\\nвосьмого пятна-\\nцатого и двацатъ\\nвторого чиселъ Но-\\nября произве-\\nденномъ.—\"},{\"box\":[388,255,702,995],\"text\":\"Побилетнаго Солдата\\nСтанислава Рышвдю-\\nса холостого 26. лѣтъ\\nсъ Крестьянкою Маг-\\nдаленою Шляновною[?]\\nдѣвицею 28. лѣтъ о-\\nбоихъ изъ деревни\\nЕнекѣ[?] Янишскихъ\\nприхожанъ по учи-\\nненіи предваритель-\\nно надлежащаго ро-\\nзысканія и по неот-\\nкрытіи никакихъ\\nпрепятствій къ\\nбракосочетанію\\nравно по доброволь-\\nно изъявленному къ\\nтому отъ обоихъ\\nсихъ лицъ взаимно-\\nму согласію—\"},{\"box\":[702,255,1078,995],\"text\":\"Крестьянъ Марціяна\\nи Гелены урожденой\\nСтанкелюнасовой[?] Рыш-\\nдюсовъ законыхъ супру-\\nговъ сына съ дочерью\\nЯна и Барбары урож-\\nденой Войтекуновой[?]\\nШляниссовъ[?] законыхъ\\nсупруговъ бракомъ со-\\nчеталъ и торжест-\\nвенно благославилъ въ\\nприсутствіи вѣро-\\nдостойныхъ свидѣте-\\nлей а имено Кресть-\\nянъ Іосифъ Балчу-\\nнасъ[?] Владыславъ\\nБальчунасъ и прочихъ\\nпри семъ находив-\\nшихся.\"}],\"note\":null},{\"nr\":1,\"record\":[0,1075,1085,1870],\"surname_box\":[30,1095,74,1665],\"surname_dir\":\"up\",\"surname_place\":\"margin\",\"surname\":\"Піотровичъ\",\"letter\":\"П\",\"letter2\":null,\"text_surname\":\"Піотровича\",\"text_surname_box\":[505,1112,700,1150],\"bride_surname\":\"Катинасовною\",\"bride_surname_box\":[438,1178,675,1218],\"columns\":[{\"box\":[0,1080,75,1670],\"text\":\"1.\\nПіотровичъ съ Катиночовною[?].\"},{\"box\":[75,1090,125,1135],\"text\":\"12.\"},{\"box\":[125,1075,388,1785],\"text\":\"Тысяча восем-\\nдесятъ шесдѣ-\\nсятого года\\nЯнваря Два-\\nнацатаго го-\\nда дня въ Яниш-\\nскомъ приход-\\nскомъ Р. К. Ко-\\nстелѣ викар-\\nный онаго Кс.\\nСаллогубъ по\\nтроекратномъ\\nизъ амвона о-\\nглашеніи при\\nнародномъ со-\\nбраніи а имен-\\nно третьяго\\nшестого и де-\\nсятаго сего Ян-\\nваря произ-\\nведенномъ.—\"},{\"box\":[388,1075,702,1830],\"text\":\"Крестьянъ Іоси-\\nфа Піотровича\\nхолостого 28 лѣтъ\\nсъ дѣвицею Ан-\\nною Катинасов-\\nною 25 лѣтъ\\nобоихъ изъ дерев-\\nни Гурки Яниш-\\nскихъ прихожанъ\\nпо учиненіи пред-\\nварительно на-\\nдлежащаго разы-\\nсканія и по не\\nоткрытіи ни-\\nкакихъ препят-\\nствій къ бракосо-\\nчетанію, равно\\nпо добровольно\\nизъявленному къ\\nтому отъ обоихъ\\nсихъ лицъ вза-\\nимному согла-\\nсію.—\"},{\"box\":[702,1075,1085,1840],\"text\":\"Крестьянъ Игната\\nи Анны урожденной\\nЧекановской Піо-\\nтровичей закон-\\nныхъ супруговъ сы-\\nна, съ дочерью И-\\nгнатія и Гелены\\nурожденной Серви-\\nдуповой[?] Катина-\\nсовъ законныхъ су-\\nпруговъ бракомъ\\nсочеталъ и тор-\\nжественно благо-\\nсловилъ въ присут-\\nствіи вѣродостой-\\nныхъ свидѣтелей\\nа именно Крест-\\nянъ Александра\\nСкабловскаго[?]\\nЯна Варгонаса[?]\\nи прочихъ при\\nсемъ находивших-\\nся.—\"}],\"note\":null}]}",
+ "originalas": [
+  2536,
+  4156
+ ],
+ "originalo_sha256": "255eceeaa145a196ef07d398784b530144d40ed9f426b522f291e4fd6dbd88c9",
+ "patikra": []
+}
