@@ -24,6 +24,7 @@ Neapdoroti Claude Vision atsakymai, gauti skaitant Joniškio bažnyčios ir deka
 | 1039 | 1196/1/6 | 1765–1775 | 362 | visa knyga |
 | 1040 | 1196/1/3 | 1748–1765 | 720 | sk. 1–756 |
 | 1041 | 1196/1/2 | 1703–1716 | 211 | sk. 1–287 |
+| 1006 | 1196/1/40 | 1860–1866 | 330 | visa knyga |
 
 Aplanke `bandymas/` yra 22 skenai iš įvairių 1794–1868 m. knygų, kiekvienas skaitytas dviem modeliais (Opus ir Sonnet).
 
